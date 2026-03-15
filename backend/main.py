@@ -39,6 +39,15 @@ class NumpyEncoder(json.JSONEncoder):
 from dotenv import load_dotenv
 load_dotenv()
 
+UPSTASH_REDIS_URL = os.getenv("UPSTASH_REDIS_URL", "")
+redis_client = redis.from_url(
+    UPSTASH_REDIS_URL,
+    decode_responses=True,
+    socket_timeout=5.0,
+    socket_connect_timeout=5.0,
+    retry_on_timeout=True,
+) if UPSTASH_REDIS_URL else None
+
 # --- THIRD-PARTY ---
 import joblib
 from fastapi import (
@@ -261,7 +270,7 @@ else
     return 0 -- Denied
 end
 """
-check_rate_limit = redis_client.register_script(TOKEN_BUCKET_SCRIPT)
+check_rate_limit = redis_client.register_script(TOKEN_BUCKET_SCRIPT) if redis_client else None
 # async_redis and check_rate_limit_async will be initialized in the lifespan
 async_redis = None
 check_rate_limit_async = None
@@ -656,10 +665,11 @@ def update_job_db(job_id, status=None, progress=None, completed=None, total=None
         }, cls=NumpyEncoder)
         
         channel_name = f"job_progress_{job_id}"
-        try:
-            redis_client.publish(channel_name, payload)
-        except Exception as e:
-            print(f"Redis publish error: {e}")
+        if redis_client:
+            try:
+                redis_client.publish(channel_name, payload)
+            except Exception as e:
+                print(f"Redis publish error: {e}")
 
 
 # =============================================================================
@@ -1489,13 +1499,14 @@ def execute_groq_network_call(messages):
     now = int(time.time())
     
     # 30 Max RPM, 0.5 Refill Rate (1 token every 2 seconds)
-    allowed = check_rate_limit(
-        keys=['groq_limit_bucket'], 
-        args=[30, 0.5, now, 1]
-    )
-    
-    if allowed == 0:
-        return 0
+    if check_rate_limit:
+        allowed = check_rate_limit(
+            keys=['groq_limit_bucket'], 
+            args=[30, 0.5, now, 1]
+        )
+        
+        if allowed == 0:
+            return 0
 
     chat_completion = client.chat.completions.create(
         messages=messages,

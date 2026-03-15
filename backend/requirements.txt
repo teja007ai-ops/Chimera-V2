@@ -1,39 +1,48 @@
 # =============================================================================
-# Chimera V2 — Backend Requirements for Hugging Face Spaces
+# Chimera V2 — Backend Requirements (Hugging Face Spaces)
+# Complete — cross-referenced against every import in main.py
 # =============================================================================
 
-# API Framework
+# ── API Framework ─────────────────────────────────────────────────────────────
 fastapi
 uvicorn[standard]
 python-multipart
 
-# SSE (real-time progress bars — missing this breaks the upload pipeline)
+# ── Rate Limiting ─────────────────────────────────────────────────────────────
+slowapi
+
+# ── SSE (real-time progress bars for upload/export pipelines) ─────────────────
 sse-starlette
 
-# Database
+# ── Database ──────────────────────────────────────────────────────────────────
 sqlalchemy
 aiosqlite
 
-# ML Stack
+# ── Caching ───────────────────────────────────────────────────────────────────
+redis[asyncio]
+cachetools
+
+# ── ML Stack ──────────────────────────────────────────────────────────────────
 pandas
 numpy
 scikit-learn
 shap
 joblib
 
-# PDF Export
+# ── PDF Export ────────────────────────────────────────────────────────────────
 playwright
 jinja2
 
-# Authentication
+# ── Authentication ────────────────────────────────────────────────────────────
 python-jose[cryptography]
-passlib[bcrypt]==3.2.0
+passlib[bcrypt]==1.7.4
 
-# LLM
+# ── LLM ───────────────────────────────────────────────────────────────────────
 groq
 httpx>=0.27.0
 
-# Utilities
+# ── Utilities ─────────────────────────────────────────────────────────────────
 tenacity
 python-dotenv
 aiofiles
+pydantic
