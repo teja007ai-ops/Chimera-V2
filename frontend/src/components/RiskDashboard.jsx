@@ -19,7 +19,7 @@ export function useJobProgress(jobId) {
     if (!jobId) return;
 
     // 1. Initialize the one-way SSE connection
-    const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+    const API_BASE = import.meta.env.VITE_API_URL || import.meta.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
     const eventSource = new EventSource(`${API_BASE}/api/jobs/${jobId}/stream`);
 
     // 2. Listen for the messages broadcast from Uvicorn
@@ -197,19 +197,28 @@ const RiskDashboard = ({ setActiveTab }) => {
     if (!exportJobId || !exportProgressData) return;
     
     if (exportProgressData.status === 'completed') {
-        setIsBatchExporting(false);
-        setBatchProgress('');
-        setExportOffset(prev => prev + EXPORT_CHUNK_SIZE);
-        setExportJobId(null);
-        const response = await apiClient.get(`/api/download_pdf/${exportJobId}`, { responseType: 'blob' });
-        const url = window.URL.createObjectURL(new Blob([response.data]));
-        const link = document.createElement('a');
-        link.href = url;
-        link.setAttribute('download', `Batch_Report_${exportJobId}.pdf`);
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        window.URL.revokeObjectURL(url);
+        const downloadBatch = async () => {
+            setIsBatchExporting(false);
+            setBatchProgress('');
+            setExportOffset(prev => prev + EXPORT_CHUNK_SIZE);
+            const currentJobId = exportJobId; // Capture before nullifying
+            setExportJobId(null);
+            
+            try {
+                const response = await apiClient.get(`/api/download_pdf/${currentJobId}`, { responseType: 'blob' });
+                const url = window.URL.createObjectURL(new Blob([response.data]));
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', `Batch_Report_${currentJobId}.pdf`);
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                window.URL.revokeObjectURL(url);
+            } catch (err) {
+                console.error("Failed to download batch PDF:", err);
+            }
+        };
+        downloadBatch();
     } else if (exportProgressData.status === 'failed') {
         setIsBatchExporting(false);
         setBatchProgress('');
