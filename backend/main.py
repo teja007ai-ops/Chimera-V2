@@ -22,6 +22,8 @@ import asyncio
 import traceback
 import sys
 from cachetools import TTLCache
+import redis
+import redis.asyncio as aioredis
 
 class NumpyEncoder(json.JSONEncoder):
     """ Custom encoder for numpy data types """
@@ -69,8 +71,6 @@ from tenacity import (
 class GroqRateLimitError(Exception): pass
 class GroqServiceUnavailableError(Exception): pass
 from sqlalchemy.orm import Session
-import redis
-import redis.asyncio as aioredis
 import bcrypt
 from jose import JWTError, jwt
 from slowapi import Limiter, _rate_limit_exceeded_handler
