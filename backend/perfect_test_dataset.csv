@@ -1,0 +1,1501 @@
+CustomerID,Tenure_Months,Monthly_Charges,Contract_Type,Tech_Support,Churn_Target
+CUST-0000,52,40.36,One year,No internet service,0
+CUST-0001,15,104.05,Month-to-month,No internet service,1
+CUST-0002,61,37.42,Month-to-month,Yes,0
+CUST-0003,21,116.08,Month-to-month,No,1
+CUST-0004,24,61.59,Month-to-month,Yes,0
+CUST-0005,3,104.62,Month-to-month,Yes,1
+CUST-0006,22,82.88,One year,No,0
+CUST-0007,53,93.54,Two year,Yes,0
+CUST-0008,2,96.77,Month-to-month,Yes,1
+CUST-0009,30,70.48,One year,No internet service,0
+CUST-0010,38,74.33,Month-to-month,No,0
+CUST-0011,2,71.4,Two year,No,0
+CUST-0012,64,78.81,Two year,Yes,0
+CUST-0013,60,22.94,Two year,Yes,0
+CUST-0014,21,59.55,Two year,No internet service,0
+CUST-0015,33,80.62,Month-to-month,Yes,1
+CUST-0016,58,79.77,Two year,No,0
+CUST-0017,22,99.3,One year,Yes,0
+CUST-0018,49,85.5,Month-to-month,No,0
+CUST-0019,59,119.21,Two year,Yes,0
+CUST-0020,42,48.39,Month-to-month,No internet service,1
+CUST-0021,60,55.92,One year,No internet service,0
+CUST-0022,15,58.38,Month-to-month,No,1
+CUST-0023,62,66.58,Month-to-month,Yes,0
+CUST-0024,62,103.6,One year,No internet service,0
+CUST-0025,47,43.58,One year,No,1
+CUST-0026,62,97.6,Month-to-month,No,0
+CUST-0027,51,60.53,Month-to-month,No,1
+CUST-0028,55,80.19,Two year,Yes,0
+CUST-0029,64,83.25,Month-to-month,Yes,0
+CUST-0030,3,57.28,Month-to-month,No,1
+CUST-0031,51,71.26,Two year,Yes,0
+CUST-0032,7,61.3,Two year,No,0
+CUST-0033,21,26.91,Month-to-month,No,1
+CUST-0034,39,63.72,One year,No internet service,0
+CUST-0035,18,29.74,Two year,No internet service,0
+CUST-0036,4,60.5,Two year,No internet service,0
+CUST-0037,60,79.29,One year,Yes,1
+CUST-0038,14,77.94,Month-to-month,Yes,1
+CUST-0039,9,86.26,Month-to-month,No,1
+CUST-0040,53,29.53,Month-to-month,Yes,0
+CUST-0041,2,85.21,One year,Yes,1
+CUST-0042,60,51.21,Month-to-month,No,0
+CUST-0043,71,59.9,One year,No,0
+CUST-0044,44,105.8,Month-to-month,No internet service,1
+CUST-0045,8,20.9,Month-to-month,Yes,1
+CUST-0046,47,78.84,Two year,Yes,0
+CUST-0047,35,79.87,Month-to-month,Yes,1
+CUST-0048,36,59.67,Month-to-month,No internet service,0
+CUST-0049,50,43.7,Two year,No,0
+CUST-0050,4,43.47,Month-to-month,No internet service,1
+CUST-0051,2,108.37,One year,No internet service,1
+CUST-0052,6,64.2,One year,No,0
+CUST-0053,54,53.09,Month-to-month,No,1
+CUST-0054,4,64.88,Two year,No,1
+CUST-0055,54,86.94,One year,No,1
+CUST-0056,63,34.58,Month-to-month,No,1
+CUST-0057,18,64.94,Month-to-month,No,1
+CUST-0058,44,78.79,Month-to-month,No internet service,1
+CUST-0059,34,114.86,Two year,No internet service,0
+CUST-0060,62,45.25,Month-to-month,No,0
+CUST-0061,14,55.93,One year,No,0
+CUST-0062,48,57.94,One year,No,0
+CUST-0063,15,80.55,One year,Yes,0
+CUST-0064,62,55.67,Month-to-month,Yes,1
+CUST-0065,40,73.35,Month-to-month,No,0
+CUST-0066,53,98.18,One year,No,1
+CUST-0067,24,90.54,Month-to-month,Yes,1
+CUST-0068,26,64.64,Month-to-month,No internet service,1
+CUST-0069,60,106.42,Month-to-month,Yes,1
+CUST-0070,41,75.81,Month-to-month,Yes,1
+CUST-0071,29,73.99,Two year,No,0
+CUST-0072,15,23.42,Month-to-month,Yes,0
+CUST-0073,45,118.67,Month-to-month,Yes,0
+CUST-0074,65,32.3,Month-to-month,No,1
+CUST-0075,71,43.11,One year,No,0
+CUST-0076,9,25.17,One year,No,1
+CUST-0077,1,84.0,Month-to-month,No,1
+CUST-0078,8,42.47,One year,No,0
+CUST-0079,63,38.0,One year,Yes,0
+CUST-0080,11,28.86,Two year,No internet service,0
+CUST-0081,8,30.33,Two year,Yes,0
+CUST-0082,35,78.47,Month-to-month,No internet service,1
+CUST-0083,35,88.82,Month-to-month,No,0
+CUST-0084,33,59.74,Month-to-month,No internet service,0
+CUST-0085,5,67.99,Month-to-month,Yes,1
+CUST-0086,41,88.6,Two year,No,0
+CUST-0087,28,21.74,Month-to-month,Yes,0
+CUST-0088,7,52.31,Month-to-month,Yes,1
+CUST-0089,12,117.31,One year,No,1
+CUST-0090,34,78.01,One year,Yes,0
+CUST-0091,33,45.42,Month-to-month,No,1
+CUST-0092,48,72.17,Month-to-month,Yes,1
+CUST-0093,23,54.27,Month-to-month,No,1
+CUST-0094,62,73.22,One year,No,0
+CUST-0095,37,32.57,Month-to-month,No,1
+CUST-0096,44,33.27,Month-to-month,No,0
+CUST-0097,35,34.35,One year,No,0
+CUST-0098,65,113.98,Month-to-month,No internet service,0
+CUST-0099,47,93.29,One year,No,0
+CUST-0100,3,36.24,Month-to-month,No,1
+CUST-0101,1,38.83,Month-to-month,No internet service,1
+CUST-0102,5,93.08,Two year,No,0
+CUST-0103,14,35.62,One year,No,0
+CUST-0104,27,43.46,Month-to-month,No,1
+CUST-0105,9,116.33,One year,No,0
+CUST-0106,15,45.53,One year,No,1
+CUST-0107,42,86.16,One year,Yes,0
+CUST-0108,51,117.86,Month-to-month,Yes,0
+CUST-0109,63,57.43,Two year,No internet service,0
+CUST-0110,52,21.75,Month-to-month,Yes,1
+CUST-0111,4,44.41,Month-to-month,No,1
+CUST-0112,23,103.09,Month-to-month,No,1
+CUST-0113,15,106.46,Month-to-month,No,1
+CUST-0114,43,96.85,Two year,Yes,0
+CUST-0115,29,31.31,Month-to-month,Yes,1
+CUST-0116,36,99.55,Month-to-month,No internet service,1
+CUST-0117,13,111.87,Two year,No internet service,0
+CUST-0118,32,80.06,Month-to-month,No,1
+CUST-0119,71,114.09,Month-to-month,No,1
+CUST-0120,59,102.68,Month-to-month,No,1
+CUST-0121,28,86.7,Month-to-month,No,1
+CUST-0122,66,77.72,Month-to-month,No,1
+CUST-0123,42,54.86,One year,Yes,0
+CUST-0124,45,35.93,Month-to-month,No,1
+CUST-0125,62,80.5,Month-to-month,No,1
+CUST-0126,57,51.81,One year,No internet service,0
+CUST-0127,6,106.64,One year,Yes,0
+CUST-0128,28,119.33,Month-to-month,No,1
+CUST-0129,28,95.24,One year,No,1
+CUST-0130,44,29.05,Month-to-month,No,1
+CUST-0131,30,48.87,Month-to-month,Yes,1
+CUST-0132,62,30.91,One year,No,0
+CUST-0133,62,85.05,Month-to-month,No,0
+CUST-0134,1,96.52,Two year,No,1
+CUST-0135,27,112.57,Month-to-month,No,1
+CUST-0136,62,63.82,One year,No,0
+CUST-0137,3,110.14,Month-to-month,No,1
+CUST-0138,70,107.79,One year,No internet service,0
+CUST-0139,27,51.72,One year,No,0
+CUST-0140,9,106.89,Two year,Yes,0
+CUST-0141,62,57.57,Month-to-month,No,1
+CUST-0142,37,49.69,One year,Yes,0
+CUST-0143,51,84.91,One year,No,0
+CUST-0144,44,52.84,One year,Yes,0
+CUST-0145,24,83.02,One year,Yes,0
+CUST-0146,59,80.98,One year,No internet service,0
+CUST-0147,32,76.34,Month-to-month,Yes,1
+CUST-0148,52,58.04,Month-to-month,No,1
+CUST-0149,62,74.85,Month-to-month,Yes,0
+CUST-0150,58,79.65,Month-to-month,No,1
+CUST-0151,52,74.57,Two year,No,0
+CUST-0152,12,64.44,One year,No,0
+CUST-0153,39,21.47,Two year,No,0
+CUST-0154,2,78.71,Month-to-month,Yes,1
+CUST-0155,3,36.84,Two year,No,0
+CUST-0156,56,84.26,Two year,Yes,0
+CUST-0157,59,95.93,One year,No,0
+CUST-0158,2,70.04,One year,No,1
+CUST-0159,2,74.24,Month-to-month,No internet service,1
+CUST-0160,54,115.15,Two year,Yes,0
+CUST-0161,1,104.72,One year,No,1
+CUST-0162,19,111.42,Month-to-month,Yes,0
+CUST-0163,2,101.38,Month-to-month,No,1
+CUST-0164,53,30.89,Two year,No,0
+CUST-0165,44,34.9,Two year,No internet service,0
+CUST-0166,32,72.66,Two year,Yes,0
+CUST-0167,70,44.61,One year,Yes,0
+CUST-0168,32,67.67,Month-to-month,No,1
+CUST-0169,68,59.44,Month-to-month,Yes,0
+CUST-0170,55,74.94,Month-to-month,Yes,1
+CUST-0171,56,94.69,Month-to-month,No,1
+CUST-0172,17,91.55,Month-to-month,Yes,1
+CUST-0173,38,72.12,Month-to-month,Yes,0
+CUST-0174,24,102.24,Month-to-month,No,1
+CUST-0175,69,63.09,Two year,No,0
+CUST-0176,70,109.67,Month-to-month,Yes,0
+CUST-0177,11,27.13,Two year,Yes,0
+CUST-0178,16,115.47,One year,No,0
+CUST-0179,59,85.47,Month-to-month,Yes,0
+CUST-0180,70,58.01,Month-to-month,No,1
+CUST-0181,3,39.72,Month-to-month,Yes,1
+CUST-0182,20,67.92,Month-to-month,No,1
+CUST-0183,59,39.46,One year,No,0
+CUST-0184,36,36.63,Month-to-month,No,0
+CUST-0185,19,81.74,Month-to-month,No internet service,0
+CUST-0186,67,72.31,Month-to-month,No,1
+CUST-0187,19,87.01,Two year,Yes,0
+CUST-0188,20,112.96,One year,Yes,1
+CUST-0189,71,73.23,One year,No,1
+CUST-0190,52,78.09,Month-to-month,Yes,0
+CUST-0191,33,28.96,One year,Yes,0
+CUST-0192,40,91.76,One year,No,0
+CUST-0193,39,59.99,One year,No,0
+CUST-0194,1,117.67,Two year,No,1
+CUST-0195,11,102.32,Month-to-month,No,1
+CUST-0196,57,72.25,Two year,No,0
+CUST-0197,50,32.32,Two year,Yes,0
+CUST-0198,23,105.94,Month-to-month,No internet service,0
+CUST-0199,31,99.98,Month-to-month,Yes,1
+CUST-0200,42,38.46,Two year,No,0
+CUST-0201,7,49.53,Month-to-month,No,1
+CUST-0202,16,99.34,One year,No,1
+CUST-0203,60,38.52,Two year,No,0
+CUST-0204,2,111.78,One year,Yes,1
+CUST-0205,1,62.45,Month-to-month,No,1
+CUST-0206,48,28.7,One year,No,0
+CUST-0207,12,101.57,Month-to-month,No,1
+CUST-0208,69,57.35,One year,No internet service,0
+CUST-0209,37,72.65,Month-to-month,No,1
+CUST-0210,32,31.23,One year,Yes,0
+CUST-0211,9,20.26,One year,Yes,0
+CUST-0212,19,83.8,One year,No,0
+CUST-0213,48,71.52,One year,No,0
+CUST-0214,3,79.35,One year,No,1
+CUST-0215,20,99.37,One year,No,0
+CUST-0216,24,84.66,Month-to-month,No internet service,1
+CUST-0217,54,37.48,One year,No internet service,0
+CUST-0218,33,56.08,Month-to-month,No internet service,1
+CUST-0219,24,110.59,Two year,Yes,0
+CUST-0220,36,96.99,Month-to-month,No,1
+CUST-0221,38,75.66,Month-to-month,Yes,0
+CUST-0222,25,45.56,One year,Yes,0
+CUST-0223,18,50.21,Month-to-month,No,1
+CUST-0224,66,93.2,Month-to-month,No,0
+CUST-0225,54,105.12,One year,Yes,0
+CUST-0226,35,87.14,One year,Yes,0
+CUST-0227,61,100.95,One year,Yes,0
+CUST-0228,41,96.67,Month-to-month,No internet service,1
+CUST-0229,33,34.97,One year,Yes,0
+CUST-0230,68,62.39,Month-to-month,Yes,0
+CUST-0231,33,35.3,One year,No,1
+CUST-0232,14,43.52,One year,No,0
+CUST-0233,21,106.93,One year,No internet service,1
+CUST-0234,48,67.29,Month-to-month,Yes,1
+CUST-0235,20,73.54,Month-to-month,No,1
+CUST-0236,8,37.84,Month-to-month,No,1
+CUST-0237,7,51.23,Month-to-month,No internet service,0
+CUST-0238,67,43.02,Month-to-month,No,1
+CUST-0239,17,40.62,One year,No internet service,0
+CUST-0240,33,83.8,Month-to-month,Yes,1
+CUST-0241,48,45.69,Two year,No,0
+CUST-0242,59,83.2,Month-to-month,No,1
+CUST-0243,22,25.85,One year,No internet service,0
+CUST-0244,30,34.18,One year,Yes,0
+CUST-0245,38,47.45,Month-to-month,Yes,1
+CUST-0246,51,79.7,Month-to-month,No,1
+CUST-0247,54,87.58,One year,Yes,0
+CUST-0248,8,64.27,Month-to-month,Yes,1
+CUST-0249,27,64.58,Two year,No internet service,0
+CUST-0250,27,92.45,One year,No,1
+CUST-0251,21,21.58,Two year,No,0
+CUST-0252,30,54.11,Month-to-month,No,1
+CUST-0253,28,101.87,One year,No,0
+CUST-0254,64,80.32,One year,Yes,0
+CUST-0255,69,53.72,One year,Yes,0
+CUST-0256,61,110.55,Month-to-month,No,1
+CUST-0257,48,97.26,One year,No,1
+CUST-0258,19,46.49,Month-to-month,No,1
+CUST-0259,4,84.53,One year,Yes,0
+CUST-0260,35,79.58,Month-to-month,No,1
+CUST-0261,64,60.12,Two year,No internet service,0
+CUST-0262,49,56.7,Month-to-month,No internet service,1
+CUST-0263,17,54.36,Two year,No internet service,0
+CUST-0264,44,81.72,Two year,No,0
+CUST-0265,30,64.24,Two year,No,0
+CUST-0266,46,103.19,One year,No,1
+CUST-0267,6,86.96,Month-to-month,Yes,1
+CUST-0268,37,26.99,Two year,No,0
+CUST-0269,24,84.02,Month-to-month,No,1
+CUST-0270,46,47.11,One year,Yes,0
+CUST-0271,53,79.28,One year,No,0
+CUST-0272,60,88.01,One year,No internet service,0
+CUST-0273,63,43.08,Month-to-month,Yes,1
+CUST-0274,32,65.69,One year,No internet service,0
+CUST-0275,33,39.03,Two year,Yes,0
+CUST-0276,67,25.23,Month-to-month,No,1
+CUST-0277,18,57.85,Two year,No,0
+CUST-0278,25,56.29,Month-to-month,No,1
+CUST-0279,54,119.55,Month-to-month,No internet service,1
+CUST-0280,58,64.64,Month-to-month,No internet service,1
+CUST-0281,67,53.36,Month-to-month,No,1
+CUST-0282,46,78.05,Two year,Yes,0
+CUST-0283,24,28.88,Month-to-month,No internet service,1
+CUST-0284,32,116.17,Month-to-month,Yes,0
+CUST-0285,47,83.5,Month-to-month,No internet service,0
+CUST-0286,23,95.48,One year,No,0
+CUST-0287,66,37.05,One year,Yes,0
+CUST-0288,27,60.95,Month-to-month,No,1
+CUST-0289,2,62.27,Month-to-month,Yes,1
+CUST-0290,17,102.18,Two year,Yes,0
+CUST-0291,33,20.12,Month-to-month,No,1
+CUST-0292,9,50.09,Month-to-month,Yes,0
+CUST-0293,43,118.12,Month-to-month,Yes,1
+CUST-0294,48,67.49,One year,Yes,0
+CUST-0295,39,58.25,Month-to-month,No,1
+CUST-0296,42,31.98,One year,Yes,0
+CUST-0297,26,117.42,Month-to-month,No,1
+CUST-0298,50,22.0,Two year,Yes,0
+CUST-0299,25,93.72,Month-to-month,No internet service,0
+CUST-0300,24,96.86,One year,No internet service,0
+CUST-0301,13,44.37,Month-to-month,Yes,1
+CUST-0302,60,87.16,Month-to-month,No,0
+CUST-0303,7,29.29,One year,No internet service,0
+CUST-0304,57,45.7,Month-to-month,No internet service,1
+CUST-0305,36,98.79,Two year,No,0
+CUST-0306,45,106.47,Two year,Yes,0
+CUST-0307,20,80.85,Two year,No,0
+CUST-0308,65,70.68,Month-to-month,No,1
+CUST-0309,8,35.93,One year,No,0
+CUST-0310,16,26.31,Month-to-month,No,1
+CUST-0311,14,31.76,Two year,No internet service,0
+CUST-0312,15,42.74,One year,No internet service,0
+CUST-0313,66,54.17,Two year,Yes,0
+CUST-0314,32,58.09,Month-to-month,Yes,1
+CUST-0315,63,54.63,One year,Yes,0
+CUST-0316,51,43.91,Month-to-month,No internet service,1
+CUST-0317,25,70.97,One year,No,0
+CUST-0318,58,102.53,Month-to-month,No,0
+CUST-0319,63,47.97,One year,No,0
+CUST-0320,62,114.24,One year,No,0
+CUST-0321,22,107.33,One year,No,0
+CUST-0322,58,36.18,Month-to-month,No,1
+CUST-0323,58,98.63,One year,No,0
+CUST-0324,49,77.46,Month-to-month,No internet service,0
+CUST-0325,52,76.66,Month-to-month,No internet service,1
+CUST-0326,42,59.1,Month-to-month,No internet service,1
+CUST-0327,70,70.12,Month-to-month,No,1
+CUST-0328,15,59.72,Month-to-month,No,1
+CUST-0329,54,73.97,One year,No,0
+CUST-0330,60,82.8,Month-to-month,No internet service,1
+CUST-0331,8,87.43,Month-to-month,Yes,1
+CUST-0332,53,73.25,Two year,No,0
+CUST-0333,60,92.14,Month-to-month,Yes,1
+CUST-0334,5,34.13,One year,No,1
+CUST-0335,68,41.2,One year,No,0
+CUST-0336,6,101.87,Two year,No,1
+CUST-0337,47,52.25,One year,Yes,0
+CUST-0338,55,22.29,One year,No,0
+CUST-0339,40,35.38,Two year,No internet service,0
+CUST-0340,52,42.36,Month-to-month,Yes,0
+CUST-0341,16,115.73,Two year,No,0
+CUST-0342,13,77.3,Month-to-month,No,1
+CUST-0343,30,113.27,Two year,No internet service,0
+CUST-0344,19,77.52,Month-to-month,Yes,1
+CUST-0345,17,67.94,One year,No internet service,0
+CUST-0346,63,51.37,Month-to-month,No,1
+CUST-0347,19,80.64,One year,No internet service,0
+CUST-0348,58,33.92,Month-to-month,No internet service,1
+CUST-0349,55,109.83,Two year,Yes,0
+CUST-0350,62,102.93,Two year,Yes,0
+CUST-0351,23,51.75,Month-to-month,Yes,1
+CUST-0352,9,115.28,Two year,No,0
+CUST-0353,12,102.52,One year,Yes,0
+CUST-0354,1,86.63,One year,Yes,1
+CUST-0355,58,32.18,Month-to-month,No,1
+CUST-0356,1,67.82,Month-to-month,Yes,1
+CUST-0357,34,70.61,Month-to-month,Yes,0
+CUST-0358,48,43.26,Month-to-month,No,1
+CUST-0359,1,28.0,Two year,Yes,0
+CUST-0360,16,97.67,Month-to-month,No,1
+CUST-0361,61,32.2,Two year,No,1
+CUST-0362,64,79.43,Month-to-month,No,0
+CUST-0363,63,113.64,One year,No internet service,0
+CUST-0364,69,107.61,One year,No,0
+CUST-0365,22,47.78,Two year,No,0
+CUST-0366,67,105.14,Month-to-month,No,0
+CUST-0367,26,20.03,Month-to-month,No internet service,1
+CUST-0368,16,21.77,Month-to-month,No internet service,1
+CUST-0369,51,80.26,Month-to-month,No internet service,0
+CUST-0370,57,56.48,Month-to-month,No,1
+CUST-0371,29,58.65,Month-to-month,Yes,0
+CUST-0372,69,76.44,Month-to-month,Yes,0
+CUST-0373,47,39.18,One year,Yes,0
+CUST-0374,62,41.18,Month-to-month,No internet service,0
+CUST-0375,69,68.46,Month-to-month,No,1
+CUST-0376,16,95.43,Month-to-month,No,1
+CUST-0377,48,81.95,One year,No,0
+CUST-0378,39,49.74,Two year,No internet service,0
+CUST-0379,33,63.03,One year,Yes,1
+CUST-0380,23,37.07,One year,Yes,0
+CUST-0381,10,27.46,Month-to-month,No,1
+CUST-0382,69,98.27,One year,No,0
+CUST-0383,34,46.54,Month-to-month,No,1
+CUST-0384,52,37.78,Month-to-month,No internet service,1
+CUST-0385,10,89.16,One year,Yes,1
+CUST-0386,19,81.81,Two year,No,0
+CUST-0387,58,83.32,Month-to-month,No,0
+CUST-0388,1,42.89,One year,Yes,1
+CUST-0389,69,43.26,One year,No internet service,0
+CUST-0390,4,42.08,Month-to-month,No,1
+CUST-0391,16,37.38,Month-to-month,No,1
+CUST-0392,24,85.57,Month-to-month,No internet service,1
+CUST-0393,2,104.8,Month-to-month,No,1
+CUST-0394,32,92.43,Month-to-month,Yes,1
+CUST-0395,24,99.21,Month-to-month,No,1
+CUST-0396,12,60.48,Month-to-month,No,1
+CUST-0397,50,85.41,One year,Yes,0
+CUST-0398,35,55.42,One year,Yes,0
+CUST-0399,33,72.55,Two year,No,0
+CUST-0400,33,68.16,Month-to-month,No,1
+CUST-0401,61,37.69,One year,Yes,0
+CUST-0402,51,58.71,Two year,No,0
+CUST-0403,43,116.38,One year,No internet service,0
+CUST-0404,12,44.86,Month-to-month,Yes,1
+CUST-0405,67,33.38,One year,Yes,0
+CUST-0406,65,61.86,Month-to-month,No,1
+CUST-0407,33,99.03,Month-to-month,Yes,1
+CUST-0408,40,78.21,One year,No,1
+CUST-0409,43,88.1,One year,Yes,0
+CUST-0410,44,38.97,Month-to-month,No,1
+CUST-0411,29,81.89,Two year,No,0
+CUST-0412,13,52.35,One year,No,1
+CUST-0413,12,103.43,Month-to-month,No internet service,1
+CUST-0414,46,82.93,Two year,No internet service,0
+CUST-0415,2,39.89,Month-to-month,No,1
+CUST-0416,35,26.46,Two year,No,0
+CUST-0417,8,24.26,One year,Yes,0
+CUST-0418,26,57.14,Month-to-month,No,1
+CUST-0419,34,46.59,One year,Yes,0
+CUST-0420,7,84.61,One year,No internet service,0
+CUST-0421,68,69.93,One year,No,0
+CUST-0422,58,46.6,Two year,No,0
+CUST-0423,29,34.92,One year,Yes,0
+CUST-0424,36,32.72,One year,No,0
+CUST-0425,21,106.47,Two year,No internet service,0
+CUST-0426,36,44.35,One year,No,1
+CUST-0427,10,85.17,Month-to-month,No internet service,0
+CUST-0428,24,101.07,Two year,Yes,0
+CUST-0429,64,81.41,Month-to-month,No,0
+CUST-0430,49,105.96,One year,No internet service,0
+CUST-0431,36,59.24,Two year,No,0
+CUST-0432,24,115.62,One year,No internet service,0
+CUST-0433,23,33.31,One year,Yes,0
+CUST-0434,62,30.21,One year,Yes,0
+CUST-0435,37,85.87,Month-to-month,No internet service,0
+CUST-0436,12,114.28,Two year,Yes,0
+CUST-0437,55,100.89,Month-to-month,No internet service,1
+CUST-0438,13,27.64,Month-to-month,No internet service,0
+CUST-0439,23,47.94,Month-to-month,Yes,0
+CUST-0440,30,113.03,One year,No,1
+CUST-0441,17,45.31,One year,Yes,0
+CUST-0442,62,98.12,Two year,No,0
+CUST-0443,13,102.51,Month-to-month,Yes,1
+CUST-0444,59,69.55,Month-to-month,Yes,1
+CUST-0445,19,58.63,Month-to-month,No,1
+CUST-0446,49,65.01,Month-to-month,No,1
+CUST-0447,12,42.7,One year,No internet service,0
+CUST-0448,61,108.94,Month-to-month,No internet service,0
+CUST-0449,19,65.06,Month-to-month,No,1
+CUST-0450,9,108.25,Month-to-month,No,1
+CUST-0451,71,30.57,Month-to-month,No internet service,0
+CUST-0452,28,118.83,Month-to-month,No,1
+CUST-0453,52,64.33,Month-to-month,No,1
+CUST-0454,16,24.78,One year,No internet service,0
+CUST-0455,69,23.8,Two year,No,0
+CUST-0456,12,94.62,One year,No,1
+CUST-0457,25,85.9,Two year,No internet service,0
+CUST-0458,52,100.21,Month-to-month,No internet service,1
+CUST-0459,53,30.54,One year,No,0
+CUST-0460,23,23.56,Two year,Yes,0
+CUST-0461,16,70.86,Month-to-month,No,1
+CUST-0462,57,58.76,Two year,Yes,0
+CUST-0463,39,66.19,Month-to-month,No,1
+CUST-0464,53,119.16,Month-to-month,Yes,1
+CUST-0465,42,117.07,Month-to-month,No internet service,1
+CUST-0466,58,114.23,One year,Yes,0
+CUST-0467,39,98.38,One year,Yes,1
+CUST-0468,14,55.48,One year,No,0
+CUST-0469,5,61.21,Month-to-month,No,1
+CUST-0470,35,74.96,Month-to-month,Yes,0
+CUST-0471,18,103.05,Month-to-month,No,1
+CUST-0472,9,26.87,Month-to-month,No,1
+CUST-0473,58,62.43,Two year,Yes,0
+CUST-0474,17,28.26,Month-to-month,Yes,1
+CUST-0475,7,71.47,Two year,No internet service,0
+CUST-0476,46,109.89,Two year,No,0
+CUST-0477,13,98.25,Month-to-month,Yes,1
+CUST-0478,40,42.78,One year,No internet service,0
+CUST-0479,42,117.6,Month-to-month,No internet service,1
+CUST-0480,9,86.74,Month-to-month,No,1
+CUST-0481,50,21.04,Month-to-month,No,1
+CUST-0482,27,45.54,One year,No internet service,0
+CUST-0483,66,46.07,Month-to-month,No internet service,1
+CUST-0484,5,26.93,One year,No,1
+CUST-0485,29,115.98,One year,No,1
+CUST-0486,37,67.83,Month-to-month,No,1
+CUST-0487,38,109.58,One year,No,1
+CUST-0488,8,52.22,One year,Yes,0
+CUST-0489,65,32.52,Month-to-month,No,0
+CUST-0490,17,67.43,Month-to-month,No internet service,1
+CUST-0491,71,31.4,One year,No,0
+CUST-0492,45,68.6,Month-to-month,No,1
+CUST-0493,4,112.03,One year,No,1
+CUST-0494,36,72.08,Month-to-month,Yes,1
+CUST-0495,70,81.65,Month-to-month,No,1
+CUST-0496,31,35.66,Month-to-month,No,1
+CUST-0497,19,24.37,Month-to-month,Yes,1
+CUST-0498,61,31.08,One year,Yes,0
+CUST-0499,54,79.85,Month-to-month,No internet service,0
+CUST-0500,39,29.5,One year,Yes,0
+CUST-0501,19,57.6,Two year,Yes,0
+CUST-0502,39,75.01,One year,No internet service,0
+CUST-0503,67,58.87,One year,No,0
+CUST-0504,45,36.37,Month-to-month,No,1
+CUST-0505,13,47.38,Month-to-month,No internet service,0
+CUST-0506,58,112.83,One year,Yes,0
+CUST-0507,20,87.6,Month-to-month,No,1
+CUST-0508,61,69.6,One year,No,0
+CUST-0509,39,21.27,Month-to-month,No internet service,1
+CUST-0510,1,119.24,One year,No,0
+CUST-0511,3,87.15,Two year,No,1
+CUST-0512,62,51.69,Two year,No,0
+CUST-0513,63,107.93,One year,No,1
+CUST-0514,25,45.84,One year,No,0
+CUST-0515,56,74.4,One year,No,0
+CUST-0516,33,83.61,One year,No,0
+CUST-0517,38,42.11,Month-to-month,No,0
+CUST-0518,6,117.84,Month-to-month,No,1
+CUST-0519,58,94.82,Month-to-month,No,1
+CUST-0520,44,75.78,Two year,No internet service,0
+CUST-0521,45,38.06,Month-to-month,No,1
+CUST-0522,32,25.39,One year,No internet service,0
+CUST-0523,45,52.01,One year,No internet service,0
+CUST-0524,61,95.32,One year,No,0
+CUST-0525,47,46.93,One year,No,1
+CUST-0526,21,73.96,Month-to-month,No internet service,0
+CUST-0527,36,92.79,One year,No,0
+CUST-0528,19,30.79,Two year,No internet service,0
+CUST-0529,20,88.53,Month-to-month,No,1
+CUST-0530,57,29.19,Month-to-month,No,0
+CUST-0531,18,116.51,One year,Yes,0
+CUST-0532,47,68.84,Two year,No,0
+CUST-0533,49,35.07,Month-to-month,No internet service,0
+CUST-0534,14,54.24,One year,No,0
+CUST-0535,15,61.34,Two year,No,0
+CUST-0536,31,95.82,Month-to-month,No internet service,1
+CUST-0537,1,94.34,Two year,No,0
+CUST-0538,54,81.19,One year,No,0
+CUST-0539,3,30.59,One year,No,1
+CUST-0540,16,35.16,One year,No,1
+CUST-0541,57,29.38,Month-to-month,Yes,1
+CUST-0542,12,77.72,Month-to-month,No,1
+CUST-0543,16,107.71,Month-to-month,No,1
+CUST-0544,24,63.38,Month-to-month,No,0
+CUST-0545,28,36.08,Month-to-month,No,1
+CUST-0546,8,75.8,Two year,No,0
+CUST-0547,36,101.18,Two year,Yes,0
+CUST-0548,8,94.17,One year,No,1
+CUST-0549,58,108.15,Two year,Yes,0
+CUST-0550,60,47.79,One year,No,0
+CUST-0551,50,39.4,Month-to-month,No internet service,0
+CUST-0552,28,107.98,Month-to-month,No,1
+CUST-0553,41,85.76,One year,No,0
+CUST-0554,64,51.09,One year,Yes,0
+CUST-0555,27,94.23,Month-to-month,Yes,1
+CUST-0556,63,101.51,One year,No,0
+CUST-0557,17,81.5,Month-to-month,Yes,0
+CUST-0558,33,88.79,One year,No,0
+CUST-0559,29,57.53,Two year,Yes,0
+CUST-0560,13,73.87,One year,No internet service,0
+CUST-0561,46,72.42,Two year,No,0
+CUST-0562,35,104.8,Two year,Yes,0
+CUST-0563,6,104.0,Two year,No internet service,0
+CUST-0564,69,103.27,Two year,No,0
+CUST-0565,47,21.1,Two year,Yes,0
+CUST-0566,25,94.95,One year,No,1
+CUST-0567,66,95.87,Month-to-month,No,1
+CUST-0568,10,87.84,Month-to-month,No,1
+CUST-0569,56,95.63,One year,Yes,0
+CUST-0570,30,104.2,Month-to-month,No,1
+CUST-0571,5,67.03,Month-to-month,Yes,1
+CUST-0572,33,70.21,Two year,Yes,0
+CUST-0573,65,32.47,Two year,No internet service,0
+CUST-0574,18,58.54,Two year,No,0
+CUST-0575,49,84.34,Month-to-month,No,1
+CUST-0576,11,98.04,Month-to-month,No,1
+CUST-0577,26,41.72,Month-to-month,Yes,0
+CUST-0578,63,33.78,Month-to-month,No internet service,0
+CUST-0579,59,86.3,Month-to-month,Yes,0
+CUST-0580,27,20.19,Month-to-month,Yes,1
+CUST-0581,49,37.84,Two year,No,0
+CUST-0582,33,22.91,One year,No,1
+CUST-0583,1,36.69,Month-to-month,No,1
+CUST-0584,21,38.13,Month-to-month,Yes,0
+CUST-0585,55,58.77,One year,No,1
+CUST-0586,6,60.23,Month-to-month,No,1
+CUST-0587,69,107.43,Two year,Yes,0
+CUST-0588,5,71.01,Month-to-month,No internet service,1
+CUST-0589,3,92.34,Month-to-month,Yes,1
+CUST-0590,53,30.41,Month-to-month,No,1
+CUST-0591,23,42.54,Month-to-month,No,1
+CUST-0592,53,90.29,One year,Yes,0
+CUST-0593,37,25.28,One year,No,0
+CUST-0594,17,68.66,One year,No internet service,0
+CUST-0595,1,79.94,Month-to-month,Yes,1
+CUST-0596,51,80.21,One year,No internet service,0
+CUST-0597,45,22.29,One year,No,0
+CUST-0598,4,52.21,Two year,Yes,0
+CUST-0599,62,83.65,Month-to-month,No,0
+CUST-0600,65,34.9,Month-to-month,No,0
+CUST-0601,32,89.54,One year,No,0
+CUST-0602,34,94.59,One year,No,1
+CUST-0603,39,118.2,Month-to-month,No internet service,1
+CUST-0604,26,40.98,Month-to-month,No internet service,1
+CUST-0605,34,102.51,Month-to-month,No,1
+CUST-0606,54,72.03,Two year,No,0
+CUST-0607,3,57.35,Month-to-month,No,1
+CUST-0608,50,32.24,Two year,No,0
+CUST-0609,12,93.55,One year,Yes,0
+CUST-0610,65,43.59,Two year,No,0
+CUST-0611,54,57.14,Two year,No,0
+CUST-0612,5,26.25,Month-to-month,Yes,1
+CUST-0613,57,100.14,Two year,Yes,0
+CUST-0614,17,96.66,Month-to-month,No,1
+CUST-0615,47,93.36,Two year,No,0
+CUST-0616,23,49.94,One year,No,1
+CUST-0617,14,37.35,Month-to-month,No,1
+CUST-0618,66,83.76,One year,No,0
+CUST-0619,51,69.62,Two year,No,0
+CUST-0620,38,37.83,Month-to-month,Yes,0
+CUST-0621,64,88.59,One year,Yes,0
+CUST-0622,38,119.11,One year,No,0
+CUST-0623,50,94.72,Two year,No,0
+CUST-0624,30,94.0,Month-to-month,Yes,1
+CUST-0625,51,115.03,Month-to-month,No,1
+CUST-0626,63,40.29,Month-to-month,Yes,0
+CUST-0627,52,76.55,One year,No,0
+CUST-0628,38,117.96,Month-to-month,No,1
+CUST-0629,30,36.53,Two year,No,0
+CUST-0630,51,90.03,Month-to-month,No internet service,1
+CUST-0631,5,78.58,One year,Yes,1
+CUST-0632,29,78.65,Month-to-month,No internet service,1
+CUST-0633,4,89.77,Month-to-month,No,1
+CUST-0634,10,112.96,Month-to-month,No,1
+CUST-0635,56,98.26,Month-to-month,No,1
+CUST-0636,17,25.61,One year,No,0
+CUST-0637,17,105.27,Two year,No,0
+CUST-0638,69,42.55,One year,No,0
+CUST-0639,34,57.69,Two year,Yes,0
+CUST-0640,6,66.17,Two year,Yes,0
+CUST-0641,53,68.09,One year,No,0
+CUST-0642,66,63.52,Two year,No,0
+CUST-0643,43,113.74,One year,No,1
+CUST-0644,23,90.6,Month-to-month,Yes,0
+CUST-0645,55,83.12,One year,No,1
+CUST-0646,16,24.98,Month-to-month,No internet service,1
+CUST-0647,8,110.39,One year,No internet service,0
+CUST-0648,4,110.94,One year,No,1
+CUST-0649,4,98.02,Month-to-month,No,1
+CUST-0650,56,20.7,Month-to-month,No internet service,1
+CUST-0651,25,25.73,Two year,No,0
+CUST-0652,67,42.52,One year,No,0
+CUST-0653,67,33.13,Month-to-month,No internet service,1
+CUST-0654,27,59.88,One year,No,0
+CUST-0655,32,112.26,One year,No,1
+CUST-0656,50,67.21,One year,Yes,0
+CUST-0657,61,21.34,Two year,Yes,0
+CUST-0658,51,48.27,One year,No internet service,0
+CUST-0659,19,24.46,Month-to-month,No,1
+CUST-0660,21,23.63,Two year,No,0
+CUST-0661,5,47.57,Two year,Yes,0
+CUST-0662,42,47.56,Month-to-month,No,0
+CUST-0663,61,98.71,Month-to-month,No,0
+CUST-0664,22,117.48,Month-to-month,Yes,1
+CUST-0665,21,57.12,One year,No internet service,0
+CUST-0666,70,62.89,One year,Yes,0
+CUST-0667,1,104.48,One year,No,1
+CUST-0668,5,46.81,Two year,No,1
+CUST-0669,12,35.64,One year,Yes,0
+CUST-0670,46,105.31,Month-to-month,No internet service,0
+CUST-0671,34,24.65,Month-to-month,No,1
+CUST-0672,49,81.97,Month-to-month,No,0
+CUST-0673,45,76.2,Month-to-month,Yes,1
+CUST-0674,27,54.59,One year,Yes,0
+CUST-0675,26,51.52,Two year,Yes,0
+CUST-0676,47,97.19,Month-to-month,No,1
+CUST-0677,56,28.64,One year,No,0
+CUST-0678,63,43.68,One year,No internet service,0
+CUST-0679,48,93.24,Month-to-month,No,1
+CUST-0680,61,74.83,Month-to-month,No internet service,0
+CUST-0681,26,32.8,Month-to-month,No,1
+CUST-0682,36,108.21,Month-to-month,No,1
+CUST-0683,1,59.34,Two year,Yes,0
+CUST-0684,8,102.79,Month-to-month,No,1
+CUST-0685,52,98.77,Month-to-month,Yes,0
+CUST-0686,47,82.44,One year,Yes,0
+CUST-0687,56,69.45,Two year,No,0
+CUST-0688,14,117.96,Month-to-month,No internet service,1
+CUST-0689,28,34.5,Month-to-month,Yes,1
+CUST-0690,2,92.52,Month-to-month,No,1
+CUST-0691,26,39.12,Month-to-month,No internet service,1
+CUST-0692,14,53.83,Month-to-month,No,1
+CUST-0693,59,50.87,One year,Yes,0
+CUST-0694,56,114.7,Month-to-month,Yes,1
+CUST-0695,7,116.74,Month-to-month,No,1
+CUST-0696,3,38.3,Two year,No,0
+CUST-0697,23,22.2,Month-to-month,No internet service,1
+CUST-0698,18,92.0,Month-to-month,No,1
+CUST-0699,38,61.8,Month-to-month,Yes,0
+CUST-0700,15,28.88,Two year,Yes,0
+CUST-0701,64,88.38,Month-to-month,No,0
+CUST-0702,28,74.51,Two year,Yes,0
+CUST-0703,39,118.05,One year,No,1
+CUST-0704,57,42.74,Month-to-month,No,1
+CUST-0705,17,60.4,Two year,Yes,0
+CUST-0706,44,74.25,Month-to-month,Yes,0
+CUST-0707,25,99.17,Month-to-month,No,1
+CUST-0708,17,74.88,Two year,Yes,0
+CUST-0709,13,81.29,One year,Yes,0
+CUST-0710,25,42.61,One year,No,0
+CUST-0711,68,104.69,Month-to-month,No internet service,1
+CUST-0712,10,62.86,Month-to-month,Yes,1
+CUST-0713,67,34.1,One year,No,0
+CUST-0714,18,86.42,Month-to-month,No,1
+CUST-0715,34,41.61,Month-to-month,No,1
+CUST-0716,8,29.76,Month-to-month,No internet service,1
+CUST-0717,40,106.2,Month-to-month,No,1
+CUST-0718,42,66.02,Two year,No internet service,1
+CUST-0719,41,94.93,Month-to-month,Yes,1
+CUST-0720,6,49.06,Two year,Yes,0
+CUST-0721,52,98.7,Month-to-month,No internet service,1
+CUST-0722,26,31.19,One year,No,0
+CUST-0723,64,55.6,Month-to-month,Yes,0
+CUST-0724,59,117.81,Month-to-month,No,1
+CUST-0725,56,99.4,Month-to-month,No internet service,1
+CUST-0726,59,69.73,Month-to-month,No internet service,0
+CUST-0727,70,53.98,One year,No,0
+CUST-0728,33,107.21,Two year,No internet service,0
+CUST-0729,53,74.48,One year,Yes,0
+CUST-0730,22,95.84,Month-to-month,Yes,1
+CUST-0731,21,95.41,Month-to-month,No,1
+CUST-0732,70,21.79,Month-to-month,Yes,0
+CUST-0733,70,32.63,One year,No,0
+CUST-0734,4,85.96,One year,No,1
+CUST-0735,62,36.16,Two year,No,0
+CUST-0736,62,45.55,Month-to-month,Yes,0
+CUST-0737,24,114.66,One year,Yes,1
+CUST-0738,55,76.02,Month-to-month,No,1
+CUST-0739,9,95.07,One year,No,0
+CUST-0740,3,75.8,One year,No,1
+CUST-0741,31,75.25,One year,No,0
+CUST-0742,40,29.42,One year,No,0
+CUST-0743,36,54.37,Month-to-month,No internet service,0
+CUST-0744,24,48.24,One year,Yes,0
+CUST-0745,6,59.07,Month-to-month,Yes,1
+CUST-0746,66,99.83,One year,No internet service,0
+CUST-0747,4,57.19,Month-to-month,No,1
+CUST-0748,6,65.17,One year,No internet service,0
+CUST-0749,51,59.74,Two year,No,0
+CUST-0750,62,29.34,Two year,No,0
+CUST-0751,57,64.11,Two year,No,0
+CUST-0752,66,39.56,One year,No,0
+CUST-0753,8,38.67,One year,No,0
+CUST-0754,26,29.4,One year,No,0
+CUST-0755,51,55.67,Two year,No,0
+CUST-0756,45,95.75,Month-to-month,No internet service,0
+CUST-0757,44,47.64,Two year,Yes,0
+CUST-0758,5,51.23,Two year,Yes,0
+CUST-0759,70,84.27,One year,No,0
+CUST-0760,26,39.58,Month-to-month,No,1
+CUST-0761,68,109.7,Month-to-month,No internet service,0
+CUST-0762,19,72.02,Two year,No,0
+CUST-0763,20,64.76,Month-to-month,No,1
+CUST-0764,12,75.78,Two year,No,0
+CUST-0765,47,36.6,Month-to-month,No,1
+CUST-0766,1,81.35,Month-to-month,No internet service,1
+CUST-0767,14,56.31,Two year,Yes,0
+CUST-0768,64,109.72,One year,No,0
+CUST-0769,38,36.89,One year,No internet service,0
+CUST-0770,37,70.71,One year,No internet service,0
+CUST-0771,11,79.81,Month-to-month,No,1
+CUST-0772,3,23.34,One year,No,1
+CUST-0773,33,56.37,Month-to-month,Yes,1
+CUST-0774,6,93.26,Two year,No,0
+CUST-0775,50,102.04,Two year,No internet service,0
+CUST-0776,10,51.32,Month-to-month,No,1
+CUST-0777,5,99.86,One year,Yes,1
+CUST-0778,23,116.78,One year,Yes,0
+CUST-0779,10,105.69,Month-to-month,Yes,1
+CUST-0780,44,31.76,Two year,Yes,0
+CUST-0781,2,93.97,Month-to-month,Yes,1
+CUST-0782,13,51.97,Month-to-month,No,1
+CUST-0783,40,118.84,One year,Yes,0
+CUST-0784,2,68.54,One year,Yes,0
+CUST-0785,65,32.24,One year,No,0
+CUST-0786,63,92.52,One year,Yes,0
+CUST-0787,17,52.3,One year,Yes,0
+CUST-0788,9,119.71,One year,No,1
+CUST-0789,15,117.98,Month-to-month,Yes,1
+CUST-0790,24,85.61,Month-to-month,No,1
+CUST-0791,38,32.98,Month-to-month,Yes,0
+CUST-0792,35,88.69,Month-to-month,No,1
+CUST-0793,49,29.3,One year,No internet service,0
+CUST-0794,69,22.94,Month-to-month,No,0
+CUST-0795,62,102.3,Month-to-month,No,1
+CUST-0796,60,40.98,Month-to-month,No internet service,1
+CUST-0797,50,57.9,Two year,No,0
+CUST-0798,9,117.35,Two year,Yes,0
+CUST-0799,34,53.68,One year,No,0
+CUST-0800,35,49.65,Two year,No internet service,0
+CUST-0801,1,111.82,One year,No,1
+CUST-0802,40,31.07,One year,Yes,0
+CUST-0803,64,95.96,Month-to-month,No,1
+CUST-0804,22,118.81,One year,No internet service,1
+CUST-0805,60,110.13,One year,Yes,0
+CUST-0806,64,85.17,One year,No,0
+CUST-0807,11,51.41,One year,Yes,0
+CUST-0808,14,45.43,One year,No,1
+CUST-0809,60,101.93,One year,Yes,0
+CUST-0810,30,107.98,Two year,No,0
+CUST-0811,35,72.54,Month-to-month,No internet service,1
+CUST-0812,37,44.43,One year,No,0
+CUST-0813,5,31.29,Month-to-month,No,1
+CUST-0814,26,28.72,One year,No,0
+CUST-0815,62,91.91,One year,Yes,0
+CUST-0816,4,62.01,Month-to-month,No,1
+CUST-0817,42,110.54,One year,Yes,1
+CUST-0818,18,93.97,Month-to-month,No,1
+CUST-0819,40,39.13,One year,Yes,0
+CUST-0820,39,81.38,Month-to-month,No,1
+CUST-0821,14,63.55,One year,No internet service,0
+CUST-0822,32,77.72,Month-to-month,No internet service,0
+CUST-0823,51,93.81,One year,No,1
+CUST-0824,38,100.62,Month-to-month,Yes,0
+CUST-0825,23,104.37,Two year,No,0
+CUST-0826,63,45.4,Two year,No internet service,0
+CUST-0827,15,23.11,Two year,Yes,0
+CUST-0828,25,93.93,One year,No internet service,0
+CUST-0829,17,30.63,One year,No,0
+CUST-0830,66,51.49,Month-to-month,No internet service,0
+CUST-0831,53,20.38,Month-to-month,No internet service,0
+CUST-0832,51,88.17,Month-to-month,No internet service,0
+CUST-0833,39,36.71,One year,No,1
+CUST-0834,51,85.53,Two year,Yes,0
+CUST-0835,70,119.17,Month-to-month,No,1
+CUST-0836,6,27.27,Two year,No,0
+CUST-0837,67,27.71,One year,Yes,0
+CUST-0838,7,54.04,One year,No,0
+CUST-0839,51,106.64,Month-to-month,No,1
+CUST-0840,42,41.55,Month-to-month,No,1
+CUST-0841,64,56.04,One year,No,0
+CUST-0842,15,26.85,One year,Yes,0
+CUST-0843,29,96.32,Month-to-month,No internet service,1
+CUST-0844,33,60.83,One year,Yes,0
+CUST-0845,27,95.92,Two year,No,0
+CUST-0846,36,110.36,Two year,No,0
+CUST-0847,29,43.28,Two year,No internet service,0
+CUST-0848,38,100.74,Month-to-month,Yes,1
+CUST-0849,57,25.91,Month-to-month,No,1
+CUST-0850,27,109.88,One year,No,0
+CUST-0851,55,85.08,Month-to-month,Yes,0
+CUST-0852,33,107.42,Month-to-month,No,1
+CUST-0853,68,20.02,Month-to-month,No internet service,0
+CUST-0854,66,36.91,Month-to-month,No internet service,0
+CUST-0855,10,58.98,Month-to-month,Yes,1
+CUST-0856,5,57.95,Month-to-month,Yes,1
+CUST-0857,38,42.67,Month-to-month,No,1
+CUST-0858,13,58.16,Month-to-month,No,1
+CUST-0859,31,32.88,One year,Yes,0
+CUST-0860,47,61.28,One year,Yes,0
+CUST-0861,52,100.24,One year,No internet service,1
+CUST-0862,56,67.91,Month-to-month,No internet service,1
+CUST-0863,15,21.8,Month-to-month,Yes,1
+CUST-0864,29,62.14,One year,No,0
+CUST-0865,8,22.72,One year,No,0
+CUST-0866,5,116.62,One year,Yes,0
+CUST-0867,29,32.75,Month-to-month,No,1
+CUST-0868,47,90.77,Two year,No,0
+CUST-0869,68,117.28,Month-to-month,No internet service,1
+CUST-0870,45,102.6,Month-to-month,No,1
+CUST-0871,2,89.93,One year,No,1
+CUST-0872,27,103.95,One year,No,1
+CUST-0873,36,118.18,Month-to-month,Yes,1
+CUST-0874,36,82.13,Month-to-month,No,1
+CUST-0875,26,75.92,One year,No,1
+CUST-0876,43,82.82,Month-to-month,Yes,1
+CUST-0877,27,73.27,Month-to-month,Yes,0
+CUST-0878,69,83.51,Month-to-month,Yes,1
+CUST-0879,20,64.98,Two year,No internet service,0
+CUST-0880,11,41.84,Month-to-month,Yes,0
+CUST-0881,38,32.02,Two year,Yes,0
+CUST-0882,6,26.83,One year,No,0
+CUST-0883,23,46.33,Two year,No,0
+CUST-0884,47,24.61,Two year,Yes,0
+CUST-0885,46,76.72,Month-to-month,No internet service,0
+CUST-0886,12,48.38,Month-to-month,No internet service,0
+CUST-0887,13,102.45,Month-to-month,No,1
+CUST-0888,62,27.42,Month-to-month,No,1
+CUST-0889,60,42.64,One year,Yes,0
+CUST-0890,43,93.02,Month-to-month,No,1
+CUST-0891,68,79.88,Month-to-month,No,1
+CUST-0892,5,26.45,Month-to-month,Yes,1
+CUST-0893,37,107.72,Two year,Yes,0
+CUST-0894,31,107.73,Month-to-month,No,1
+CUST-0895,9,53.04,Month-to-month,Yes,0
+CUST-0896,51,54.04,Month-to-month,No internet service,0
+CUST-0897,29,118.9,Two year,Yes,0
+CUST-0898,40,82.62,One year,No,0
+CUST-0899,41,73.13,Month-to-month,No,1
+CUST-0900,11,103.82,Month-to-month,No,1
+CUST-0901,23,48.53,Month-to-month,No,1
+CUST-0902,1,62.92,Month-to-month,No,1
+CUST-0903,46,46.78,Two year,No internet service,0
+CUST-0904,21,98.92,One year,No,0
+CUST-0905,36,77.33,Month-to-month,No,1
+CUST-0906,54,85.88,Two year,No,0
+CUST-0907,57,45.23,Month-to-month,No,1
+CUST-0908,1,42.02,One year,No,1
+CUST-0909,63,68.84,Two year,No internet service,0
+CUST-0910,54,93.76,Month-to-month,Yes,1
+CUST-0911,55,72.52,One year,No,1
+CUST-0912,40,23.26,Month-to-month,No,1
+CUST-0913,15,106.86,Month-to-month,No,1
+CUST-0914,21,26.47,Month-to-month,No internet service,1
+CUST-0915,47,115.58,Month-to-month,No internet service,0
+CUST-0916,53,22.51,One year,No,1
+CUST-0917,9,89.45,Two year,Yes,0
+CUST-0918,52,28.22,One year,Yes,0
+CUST-0919,57,111.07,Two year,No,0
+CUST-0920,26,66.44,Two year,No internet service,0
+CUST-0921,41,33.75,Month-to-month,Yes,0
+CUST-0922,35,54.08,Month-to-month,Yes,0
+CUST-0923,63,36.48,Month-to-month,Yes,1
+CUST-0924,25,37.06,One year,No internet service,0
+CUST-0925,38,114.81,Two year,No,0
+CUST-0926,2,64.52,Month-to-month,No,1
+CUST-0927,7,98.88,One year,No,1
+CUST-0928,34,83.96,One year,No internet service,0
+CUST-0929,17,87.64,One year,No,1
+CUST-0930,43,33.17,Month-to-month,No,1
+CUST-0931,59,43.42,Month-to-month,Yes,1
+CUST-0932,51,98.68,Month-to-month,No,1
+CUST-0933,54,117.08,Month-to-month,No,1
+CUST-0934,24,46.27,Month-to-month,No internet service,0
+CUST-0935,25,47.16,One year,Yes,0
+CUST-0936,71,67.29,Month-to-month,Yes,1
+CUST-0937,52,118.38,Two year,Yes,0
+CUST-0938,70,46.9,One year,No,0
+CUST-0939,33,60.7,One year,No internet service,0
+CUST-0940,49,109.15,Month-to-month,Yes,1
+CUST-0941,29,20.29,One year,No,0
+CUST-0942,63,23.98,Two year,No,0
+CUST-0943,22,80.41,Month-to-month,Yes,0
+CUST-0944,26,110.74,Month-to-month,No,1
+CUST-0945,28,43.89,One year,Yes,0
+CUST-0946,49,66.96,Month-to-month,No,1
+CUST-0947,71,65.05,Month-to-month,No,0
+CUST-0948,49,67.3,Month-to-month,No,0
+CUST-0949,20,82.25,Month-to-month,Yes,0
+CUST-0950,63,66.97,One year,No internet service,0
+CUST-0951,61,64.75,Month-to-month,No,1
+CUST-0952,49,67.43,Two year,No,0
+CUST-0953,71,79.09,One year,Yes,0
+CUST-0954,1,73.7,One year,Yes,0
+CUST-0955,13,105.41,One year,Yes,0
+CUST-0956,51,24.95,Two year,Yes,0
+CUST-0957,56,103.33,Month-to-month,No,0
+CUST-0958,62,104.39,Two year,No internet service,0
+CUST-0959,32,48.49,One year,No,1
+CUST-0960,30,66.29,One year,Yes,0
+CUST-0961,29,63.85,One year,No,0
+CUST-0962,49,41.85,Month-to-month,Yes,0
+CUST-0963,45,59.68,Month-to-month,No,1
+CUST-0964,30,24.44,One year,No,0
+CUST-0965,16,47.78,Month-to-month,No,1
+CUST-0966,40,101.67,One year,No internet service,0
+CUST-0967,19,48.46,Month-to-month,Yes,0
+CUST-0968,18,101.82,Month-to-month,No,1
+CUST-0969,1,73.16,Month-to-month,No internet service,1
+CUST-0970,47,107.99,Month-to-month,No,1
+CUST-0971,66,77.48,One year,No,0
+CUST-0972,38,22.97,Month-to-month,No internet service,1
+CUST-0973,51,87.54,Two year,Yes,0
+CUST-0974,63,24.49,One year,No internet service,0
+CUST-0975,4,65.06,Month-to-month,Yes,1
+CUST-0976,1,112.94,One year,No,1
+CUST-0977,8,36.52,Two year,No internet service,0
+CUST-0978,29,58.99,One year,Yes,0
+CUST-0979,55,92.99,Month-to-month,No,1
+CUST-0980,3,108.23,Two year,No,0
+CUST-0981,32,87.09,One year,No internet service,0
+CUST-0982,10,45.82,Month-to-month,No internet service,0
+CUST-0983,34,87.46,Month-to-month,No,1
+CUST-0984,55,49.67,One year,No,0
+CUST-0985,32,91.84,Month-to-month,No internet service,1
+CUST-0986,50,115.4,Two year,No,1
+CUST-0987,7,92.14,Month-to-month,No,1
+CUST-0988,8,106.29,Two year,No,1
+CUST-0989,65,20.21,One year,No,0
+CUST-0990,57,91.76,Month-to-month,Yes,1
+CUST-0991,67,102.96,Month-to-month,Yes,0
+CUST-0992,59,24.06,One year,Yes,0
+CUST-0993,54,107.16,One year,No internet service,0
+CUST-0994,67,45.67,One year,No,0
+CUST-0995,51,86.53,Month-to-month,No,1
+CUST-0996,8,100.04,Month-to-month,No,1
+CUST-0997,34,86.27,Month-to-month,Yes,1
+CUST-0998,35,29.23,One year,No,0
+CUST-0999,32,79.63,Month-to-month,No,1
+CUST-1000,46,74.96,Month-to-month,No,1
+CUST-1001,16,110.03,One year,No internet service,0
+CUST-1002,68,60.42,Two year,No,0
+CUST-1003,37,52.11,Month-to-month,No,1
+CUST-1004,54,94.99,Month-to-month,No,1
+CUST-1005,14,61.27,One year,No internet service,0
+CUST-1006,55,84.61,One year,No,0
+CUST-1007,48,84.65,Month-to-month,Yes,1
+CUST-1008,7,108.8,Two year,No,0
+CUST-1009,7,79.87,Two year,No,0
+CUST-1010,33,70.22,Month-to-month,No,0
+CUST-1011,23,33.89,Month-to-month,Yes,1
+CUST-1012,19,31.57,One year,No internet service,0
+CUST-1013,19,35.43,One year,No internet service,0
+CUST-1014,36,37.18,Month-to-month,Yes,0
+CUST-1015,29,83.79,One year,No internet service,0
+CUST-1016,60,94.1,One year,Yes,0
+CUST-1017,2,73.0,Month-to-month,Yes,1
+CUST-1018,1,102.9,One year,Yes,0
+CUST-1019,47,119.13,Two year,Yes,0
+CUST-1020,69,102.0,Month-to-month,No internet service,1
+CUST-1021,20,89.49,Month-to-month,Yes,1
+CUST-1022,11,73.25,Month-to-month,Yes,0
+CUST-1023,2,64.89,Two year,Yes,0
+CUST-1024,67,28.44,Two year,Yes,0
+CUST-1025,12,59.94,Month-to-month,Yes,1
+CUST-1026,20,111.01,One year,No,0
+CUST-1027,5,100.8,One year,Yes,1
+CUST-1028,37,41.61,One year,No internet service,0
+CUST-1029,38,66.66,Month-to-month,No internet service,1
+CUST-1030,9,101.67,Month-to-month,Yes,1
+CUST-1031,53,26.74,Month-to-month,No internet service,1
+CUST-1032,44,58.74,One year,Yes,0
+CUST-1033,24,105.18,Month-to-month,Yes,1
+CUST-1034,30,60.39,Two year,Yes,0
+CUST-1035,59,27.76,Month-to-month,No,1
+CUST-1036,14,74.25,Month-to-month,No,1
+CUST-1037,9,106.17,One year,No,1
+CUST-1038,40,79.03,One year,No,0
+CUST-1039,66,42.63,Month-to-month,No,0
+CUST-1040,25,58.42,Month-to-month,Yes,1
+CUST-1041,22,65.01,Two year,No,1
+CUST-1042,4,77.93,Month-to-month,Yes,1
+CUST-1043,26,95.94,Month-to-month,Yes,1
+CUST-1044,58,29.89,Two year,Yes,0
+CUST-1045,29,108.97,Month-to-month,Yes,1
+CUST-1046,37,21.23,Month-to-month,No,0
+CUST-1047,70,57.01,Month-to-month,No internet service,1
+CUST-1048,18,22.74,Month-to-month,Yes,0
+CUST-1049,42,59.3,Month-to-month,No,1
+CUST-1050,41,72.58,Month-to-month,No,1
+CUST-1051,38,71.17,Month-to-month,No internet service,1
+CUST-1052,34,36.56,Month-to-month,Yes,1
+CUST-1053,17,84.57,One year,No,0
+CUST-1054,37,24.48,Month-to-month,No internet service,0
+CUST-1055,25,96.19,Month-to-month,No,1
+CUST-1056,27,114.66,Two year,No,1
+CUST-1057,57,53.98,One year,Yes,0
+CUST-1058,31,71.72,Month-to-month,Yes,0
+CUST-1059,6,57.89,Two year,No,0
+CUST-1060,40,20.67,Month-to-month,No,1
+CUST-1061,12,58.59,Month-to-month,Yes,0
+CUST-1062,53,99.17,One year,No,0
+CUST-1063,71,79.6,One year,No,0
+CUST-1064,10,30.13,Month-to-month,No,1
+CUST-1065,45,104.71,Month-to-month,No,1
+CUST-1066,17,73.11,One year,No internet service,0
+CUST-1067,26,104.17,Month-to-month,No,1
+CUST-1068,62,78.02,Two year,No internet service,0
+CUST-1069,46,75.97,Month-to-month,Yes,1
+CUST-1070,64,30.53,Two year,Yes,0
+CUST-1071,2,36.74,One year,Yes,1
+CUST-1072,54,117.2,Two year,Yes,0
+CUST-1073,65,42.85,One year,Yes,0
+CUST-1074,51,117.75,One year,Yes,0
+CUST-1075,53,73.19,Month-to-month,No internet service,1
+CUST-1076,36,33.58,Month-to-month,Yes,0
+CUST-1077,26,29.93,Month-to-month,No,1
+CUST-1078,29,40.89,Two year,Yes,0
+CUST-1079,21,112.56,Two year,No internet service,0
+CUST-1080,11,61.42,Month-to-month,No,1
+CUST-1081,40,59.54,Month-to-month,Yes,0
+CUST-1082,11,51.32,Month-to-month,No,1
+CUST-1083,36,34.71,One year,No,0
+CUST-1084,59,68.79,Month-to-month,No,0
+CUST-1085,39,33.0,One year,No,0
+CUST-1086,54,103.55,Two year,No,0
+CUST-1087,55,57.04,Month-to-month,No,1
+CUST-1088,24,57.48,Month-to-month,No,1
+CUST-1089,22,67.4,Month-to-month,Yes,0
+CUST-1090,69,64.41,Month-to-month,No internet service,0
+CUST-1091,56,119.49,Month-to-month,No,1
+CUST-1092,33,74.54,Month-to-month,No,1
+CUST-1093,36,28.82,Two year,Yes,0
+CUST-1094,20,80.69,Month-to-month,No,1
+CUST-1095,62,35.16,Month-to-month,No internet service,0
+CUST-1096,26,23.09,Two year,Yes,0
+CUST-1097,66,117.07,One year,No,0
+CUST-1098,40,97.35,Month-to-month,No,1
+CUST-1099,17,118.01,One year,No internet service,0
+CUST-1100,1,67.79,Month-to-month,No,1
+CUST-1101,61,73.23,One year,No,0
+CUST-1102,43,36.83,One year,No internet service,0
+CUST-1103,42,44.69,One year,No,1
+CUST-1104,25,103.85,Month-to-month,Yes,1
+CUST-1105,39,55.62,Two year,Yes,0
+CUST-1106,35,102.68,Month-to-month,No,1
+CUST-1107,3,90.9,Month-to-month,Yes,1
+CUST-1108,44,37.72,Month-to-month,Yes,0
+CUST-1109,51,70.74,Month-to-month,No internet service,0
+CUST-1110,12,87.74,Month-to-month,Yes,0
+CUST-1111,19,43.5,Two year,No,0
+CUST-1112,44,103.07,Two year,Yes,0
+CUST-1113,59,74.48,Month-to-month,No,1
+CUST-1114,49,36.52,Month-to-month,No,1
+CUST-1115,61,78.3,Month-to-month,Yes,0
+CUST-1116,17,119.97,Month-to-month,No,1
+CUST-1117,57,35.05,Month-to-month,Yes,1
+CUST-1118,55,101.68,Two year,No internet service,0
+CUST-1119,47,40.73,Month-to-month,No internet service,1
+CUST-1120,12,98.24,Month-to-month,No,1
+CUST-1121,62,93.46,Month-to-month,No,1
+CUST-1122,8,50.05,Two year,No,0
+CUST-1123,21,52.58,One year,No,0
+CUST-1124,70,99.25,Two year,No,0
+CUST-1125,25,66.14,One year,Yes,0
+CUST-1126,12,93.08,Month-to-month,No,1
+CUST-1127,15,34.8,Month-to-month,Yes,0
+CUST-1128,59,105.26,One year,No,0
+CUST-1129,26,91.09,Month-to-month,Yes,1
+CUST-1130,26,110.69,One year,No,1
+CUST-1131,47,33.24,Month-to-month,Yes,1
+CUST-1132,32,79.3,Month-to-month,Yes,0
+CUST-1133,10,79.91,One year,No,0
+CUST-1134,16,55.35,One year,No internet service,0
+CUST-1135,71,65.85,One year,No,0
+CUST-1136,17,23.8,Month-to-month,Yes,1
+CUST-1137,23,94.59,One year,Yes,0
+CUST-1138,26,74.93,Month-to-month,No internet service,1
+CUST-1139,7,25.77,Month-to-month,No,1
+CUST-1140,14,88.08,Month-to-month,Yes,0
+CUST-1141,7,66.68,Month-to-month,No internet service,1
+CUST-1142,9,23.45,Month-to-month,No internet service,0
+CUST-1143,48,116.96,Month-to-month,No internet service,1
+CUST-1144,59,114.91,Month-to-month,No internet service,1
+CUST-1145,39,71.29,Month-to-month,No internet service,1
+CUST-1146,18,29.37,Month-to-month,Yes,0
+CUST-1147,59,95.46,Month-to-month,Yes,1
+CUST-1148,17,69.19,Month-to-month,No,1
+CUST-1149,14,50.24,One year,No,0
+CUST-1150,31,69.14,Month-to-month,No,0
+CUST-1151,24,72.24,Month-to-month,No,1
+CUST-1152,60,76.27,Month-to-month,No,1
+CUST-1153,45,64.12,One year,No,0
+CUST-1154,3,80.58,Two year,Yes,0
+CUST-1155,37,111.87,One year,Yes,0
+CUST-1156,43,56.23,One year,No,0
+CUST-1157,40,92.57,Month-to-month,No,1
+CUST-1158,55,109.45,One year,Yes,0
+CUST-1159,39,65.6,One year,No,0
+CUST-1160,15,64.35,Month-to-month,No,1
+CUST-1161,4,80.21,Month-to-month,No,1
+CUST-1162,25,79.14,Month-to-month,Yes,1
+CUST-1163,13,100.66,Two year,No,0
+CUST-1164,33,67.65,One year,Yes,0
+CUST-1165,16,119.61,One year,No internet service,0
+CUST-1166,42,25.95,Month-to-month,Yes,1
+CUST-1167,66,20.32,Month-to-month,No,0
+CUST-1168,55,84.02,Month-to-month,Yes,1
+CUST-1169,42,49.84,Month-to-month,No,1
+CUST-1170,34,44.04,Two year,No,0
+CUST-1171,30,51.19,One year,Yes,1
+CUST-1172,13,45.6,Month-to-month,No,1
+CUST-1173,13,23.08,Two year,Yes,0
+CUST-1174,18,117.15,Month-to-month,No,1
+CUST-1175,32,42.07,Two year,No,0
+CUST-1176,39,93.4,Month-to-month,No,1
+CUST-1177,46,96.26,Month-to-month,No internet service,0
+CUST-1178,29,112.93,Month-to-month,No,1
+CUST-1179,62,23.05,Month-to-month,No,0
+CUST-1180,62,107.2,Month-to-month,Yes,1
+CUST-1181,57,72.72,One year,No,0
+CUST-1182,16,83.25,Two year,No,0
+CUST-1183,56,84.45,One year,Yes,0
+CUST-1184,10,101.98,Month-to-month,No internet service,1
+CUST-1185,30,53.34,One year,Yes,0
+CUST-1186,25,93.31,Month-to-month,No internet service,1
+CUST-1187,5,72.86,Month-to-month,Yes,1
+CUST-1188,65,99.34,One year,No internet service,0
+CUST-1189,49,119.05,One year,No,1
+CUST-1190,3,40.07,Month-to-month,Yes,1
+CUST-1191,45,119.46,Month-to-month,Yes,0
+CUST-1192,14,28.98,Two year,No,0
+CUST-1193,30,20.23,Month-to-month,No internet service,0
+CUST-1194,68,24.42,Month-to-month,Yes,0
+CUST-1195,18,54.18,One year,Yes,0
+CUST-1196,62,83.29,Month-to-month,No,0
+CUST-1197,37,26.9,Month-to-month,No,0
+CUST-1198,25,20.57,Month-to-month,No,1
+CUST-1199,48,113.71,One year,No,0
+CUST-1200,65,102.19,One year,Yes,0
+CUST-1201,53,100.92,One year,No internet service,0
+CUST-1202,15,108.44,Two year,No,0
+CUST-1203,49,90.0,One year,Yes,1
+CUST-1204,68,30.44,Month-to-month,No,0
+CUST-1205,12,59.91,Month-to-month,No,1
+CUST-1206,59,92.31,One year,No,0
+CUST-1207,37,48.03,One year,No,0
+CUST-1208,61,88.74,One year,Yes,0
+CUST-1209,43,22.45,One year,No,1
+CUST-1210,70,50.61,Month-to-month,No internet service,0
+CUST-1211,39,74.91,Month-to-month,Yes,0
+CUST-1212,56,83.21,Month-to-month,No,1
+CUST-1213,63,77.7,Month-to-month,No internet service,0
+CUST-1214,46,89.78,Month-to-month,No internet service,1
+CUST-1215,11,20.61,One year,No,0
+CUST-1216,62,30.09,One year,No,0
+CUST-1217,25,106.89,Month-to-month,No,1
+CUST-1218,71,88.17,Month-to-month,No internet service,0
+CUST-1219,52,31.29,Month-to-month,No internet service,1
+CUST-1220,4,104.21,Month-to-month,Yes,1
+CUST-1221,59,44.22,One year,No,1
+CUST-1222,20,67.83,One year,No,1
+CUST-1223,63,34.52,One year,No,0
+CUST-1224,54,91.01,One year,No,0
+CUST-1225,57,86.69,One year,No,0
+CUST-1226,41,41.11,Month-to-month,No internet service,1
+CUST-1227,3,106.34,Month-to-month,Yes,1
+CUST-1228,6,60.13,Month-to-month,Yes,1
+CUST-1229,5,49.25,Two year,No,0
+CUST-1230,5,35.23,Month-to-month,No,1
+CUST-1231,54,46.62,Month-to-month,Yes,1
+CUST-1232,47,22.2,Two year,Yes,0
+CUST-1233,49,78.33,Two year,No,0
+CUST-1234,9,104.22,One year,No internet service,1
+CUST-1235,20,74.9,Month-to-month,No,1
+CUST-1236,61,41.93,Month-to-month,No,1
+CUST-1237,35,23.37,Month-to-month,Yes,0
+CUST-1238,50,41.46,Month-to-month,No,0
+CUST-1239,62,61.61,Month-to-month,No,0
+CUST-1240,17,95.96,Month-to-month,No,1
+CUST-1241,3,38.78,Two year,Yes,0
+CUST-1242,32,91.98,Month-to-month,Yes,1
+CUST-1243,13,106.69,One year,Yes,0
+CUST-1244,68,65.39,One year,No,0
+CUST-1245,14,102.14,Month-to-month,No internet service,1
+CUST-1246,11,75.47,One year,No internet service,0
+CUST-1247,56,83.71,Month-to-month,No,1
+CUST-1248,67,72.63,Month-to-month,No,1
+CUST-1249,29,66.32,One year,No internet service,1
+CUST-1250,9,43.47,Month-to-month,Yes,0
+CUST-1251,67,50.32,Two year,No,0
+CUST-1252,25,49.0,Month-to-month,No internet service,0
+CUST-1253,42,76.33,One year,No,0
+CUST-1254,9,32.0,Month-to-month,No internet service,1
+CUST-1255,40,111.68,Month-to-month,No internet service,1
+CUST-1256,25,92.07,Month-to-month,No,1
+CUST-1257,5,60.14,One year,No internet service,0
+CUST-1258,11,35.86,Two year,No,0
+CUST-1259,59,108.2,Two year,No,0
+CUST-1260,38,102.38,Month-to-month,No,1
+CUST-1261,5,92.17,One year,Yes,1
+CUST-1262,48,47.15,One year,No,0
+CUST-1263,18,60.24,One year,No,0
+CUST-1264,70,30.27,Month-to-month,Yes,1
+CUST-1265,37,38.9,One year,Yes,0
+CUST-1266,60,98.3,Two year,Yes,0
+CUST-1267,48,91.5,Month-to-month,No,1
+CUST-1268,28,79.35,Two year,No internet service,0
+CUST-1269,69,109.57,One year,No internet service,0
+CUST-1270,40,78.33,Month-to-month,No,1
+CUST-1271,45,66.7,Month-to-month,No internet service,1
+CUST-1272,62,54.04,Month-to-month,No,1
+CUST-1273,58,114.04,One year,No,0
+CUST-1274,67,28.27,Two year,No,0
+CUST-1275,56,113.09,Month-to-month,Yes,0
+CUST-1276,40,102.67,Two year,No internet service,0
+CUST-1277,40,32.99,Two year,No,0
+CUST-1278,33,76.5,Month-to-month,No,1
+CUST-1279,6,106.65,Two year,No,0
+CUST-1280,19,77.18,Two year,No,0
+CUST-1281,40,110.72,One year,Yes,0
+CUST-1282,59,114.3,One year,No,1
+CUST-1283,59,62.24,Two year,Yes,0
+CUST-1284,48,57.73,One year,No,0
+CUST-1285,41,113.63,Month-to-month,No,1
+CUST-1286,13,87.51,Two year,No,0
+CUST-1287,45,31.6,One year,No,1
+CUST-1288,53,24.23,One year,No,0
+CUST-1289,42,76.46,Month-to-month,No,1
+CUST-1290,63,113.02,One year,No,0
+CUST-1291,27,104.42,Month-to-month,No,1
+CUST-1292,38,87.58,Two year,No,0
+CUST-1293,60,33.91,Month-to-month,No internet service,1
+CUST-1294,7,45.42,Month-to-month,Yes,0
+CUST-1295,5,107.55,Month-to-month,No,1
+CUST-1296,45,38.28,Month-to-month,No internet service,0
+CUST-1297,58,47.84,One year,No,1
+CUST-1298,31,32.96,Two year,Yes,0
+CUST-1299,23,87.61,Two year,No,0
+CUST-1300,42,114.4,Month-to-month,Yes,0
+CUST-1301,10,46.9,Month-to-month,Yes,0
+CUST-1302,32,67.54,Two year,No internet service,0
+CUST-1303,53,83.43,Two year,No,0
+CUST-1304,30,119.95,Month-to-month,Yes,1
+CUST-1305,39,30.48,Month-to-month,No internet service,0
+CUST-1306,31,69.86,Month-to-month,No internet service,0
+CUST-1307,2,58.51,Two year,No,0
+CUST-1308,12,106.58,One year,Yes,0
+CUST-1309,39,67.6,Month-to-month,No internet service,1
+CUST-1310,66,31.1,Month-to-month,No,1
+CUST-1311,13,83.44,Two year,No,0
+CUST-1312,46,97.08,Month-to-month,No internet service,1
+CUST-1313,27,20.29,Month-to-month,No,1
+CUST-1314,17,105.9,One year,Yes,0
+CUST-1315,60,38.6,Month-to-month,No,1
+CUST-1316,64,75.21,Month-to-month,No,1
+CUST-1317,35,61.58,Two year,No,0
+CUST-1318,70,91.97,Two year,No,0
+CUST-1319,30,57.12,Two year,Yes,0
+CUST-1320,71,106.98,Two year,No,0
+CUST-1321,63,93.05,One year,No,1
+CUST-1322,28,84.77,Two year,No,0
+CUST-1323,60,99.62,Month-to-month,No,1
+CUST-1324,37,95.4,One year,No,1
+CUST-1325,22,23.59,Two year,No,0
+CUST-1326,68,59.47,Month-to-month,Yes,0
+CUST-1327,20,113.08,Month-to-month,No,1
+CUST-1328,68,32.57,Month-to-month,No internet service,0
+CUST-1329,64,93.71,Month-to-month,No,1
+CUST-1330,17,117.46,Month-to-month,No,1
+CUST-1331,12,25.22,Two year,No internet service,0
+CUST-1332,22,88.22,Two year,Yes,0
+CUST-1333,17,66.82,Month-to-month,Yes,0
+CUST-1334,10,77.92,Month-to-month,No,1
+CUST-1335,65,28.53,Month-to-month,Yes,1
+CUST-1336,22,24.3,Two year,No internet service,0
+CUST-1337,50,86.69,Month-to-month,Yes,0
+CUST-1338,14,102.33,Month-to-month,No,1
+CUST-1339,64,98.2,Month-to-month,No,1
+CUST-1340,47,74.38,Month-to-month,Yes,1
+CUST-1341,29,29.99,Month-to-month,No,0
+CUST-1342,36,88.8,Two year,Yes,0
+CUST-1343,52,44.19,One year,No,1
+CUST-1344,7,111.11,One year,Yes,0
+CUST-1345,29,103.83,Month-to-month,No internet service,1
+CUST-1346,11,90.94,One year,No internet service,0
+CUST-1347,33,114.88,One year,Yes,1
+CUST-1348,6,23.14,Month-to-month,Yes,1
+CUST-1349,32,93.62,One year,No,1
+CUST-1350,51,53.02,Month-to-month,Yes,0
+CUST-1351,58,110.61,Two year,No internet service,0
+CUST-1352,26,46.67,Month-to-month,No,1
+CUST-1353,46,92.49,Two year,No,0
+CUST-1354,29,107.76,Month-to-month,No internet service,0
+CUST-1355,4,24.17,One year,No,0
+CUST-1356,13,59.76,One year,No internet service,0
+CUST-1357,39,96.23,One year,No internet service,1
+CUST-1358,15,65.49,Month-to-month,Yes,1
+CUST-1359,29,46.73,Month-to-month,Yes,1
+CUST-1360,29,41.98,One year,No internet service,0
+CUST-1361,32,33.15,Month-to-month,No internet service,0
+CUST-1362,2,105.71,Month-to-month,Yes,1
+CUST-1363,47,77.54,One year,No internet service,0
+CUST-1364,22,27.64,One year,No,0
+CUST-1365,27,58.26,Month-to-month,Yes,1
+CUST-1366,67,56.77,Month-to-month,No internet service,0
+CUST-1367,56,38.17,Month-to-month,Yes,1
+CUST-1368,21,63.55,One year,No internet service,0
+CUST-1369,47,53.21,One year,Yes,0
+CUST-1370,59,54.18,Two year,No,0
+CUST-1371,6,93.9,Two year,Yes,0
+CUST-1372,19,42.33,Month-to-month,No,0
+CUST-1373,57,84.19,Month-to-month,No,1
+CUST-1374,69,77.06,Month-to-month,Yes,0
+CUST-1375,3,76.81,Month-to-month,No,1
+CUST-1376,1,86.3,Two year,No,1
+CUST-1377,58,74.84,One year,Yes,0
+CUST-1378,38,107.93,Month-to-month,No internet service,1
+CUST-1379,15,87.56,Month-to-month,No,1
+CUST-1380,34,74.7,One year,No,0
+CUST-1381,61,102.98,One year,No,0
+CUST-1382,35,80.61,Month-to-month,No,1
+CUST-1383,64,49.11,Two year,Yes,0
+CUST-1384,25,40.71,One year,No,0
+CUST-1385,24,35.23,Month-to-month,No,1
+CUST-1386,12,109.95,Two year,No,0
+CUST-1387,18,91.01,Month-to-month,No internet service,1
+CUST-1388,15,113.74,Two year,No,0
+CUST-1389,27,80.33,Two year,Yes,0
+CUST-1390,60,67.34,One year,Yes,0
+CUST-1391,46,25.97,One year,Yes,0
+CUST-1392,17,87.16,Month-to-month,Yes,0
+CUST-1393,53,78.22,Two year,No,0
+CUST-1394,8,119.02,One year,Yes,0
+CUST-1395,27,43.92,One year,Yes,0
+CUST-1396,46,73.07,Two year,Yes,0
+CUST-1397,50,85.1,Two year,Yes,0
+CUST-1398,71,84.46,Two year,Yes,0
+CUST-1399,3,76.13,Month-to-month,Yes,1
+CUST-1400,64,97.69,Two year,No,0
+CUST-1401,44,40.5,One year,No,0
+CUST-1402,53,92.56,Two year,Yes,0
+CUST-1403,24,81.97,One year,No,0
+CUST-1404,60,109.61,Month-to-month,No,1
+CUST-1405,3,104.72,Month-to-month,Yes,1
+CUST-1406,20,51.51,One year,Yes,0
+CUST-1407,46,47.62,One year,No,0
+CUST-1408,15,118.17,Month-to-month,No,1
+CUST-1409,25,72.73,One year,Yes,0
+CUST-1410,71,110.64,Month-to-month,Yes,1
+CUST-1411,17,36.39,Two year,No internet service,0
+CUST-1412,9,84.28,Month-to-month,Yes,0
+CUST-1413,38,100.99,Month-to-month,Yes,0
+CUST-1414,48,114.74,Month-to-month,No internet service,1
+CUST-1415,60,53.73,Month-to-month,No internet service,1
+CUST-1416,63,92.5,Month-to-month,No,1
+CUST-1417,2,73.88,Month-to-month,No,1
+CUST-1418,11,26.06,Month-to-month,Yes,0
+CUST-1419,64,89.0,Two year,Yes,0
+CUST-1420,21,89.01,Two year,No,0
+CUST-1421,18,113.06,Month-to-month,Yes,1
+CUST-1422,64,69.73,Two year,No,0
+CUST-1423,38,43.03,Month-to-month,No internet service,1
+CUST-1424,32,24.46,One year,No internet service,0
+CUST-1425,11,61.56,One year,Yes,0
+CUST-1426,45,50.19,Month-to-month,No,1
+CUST-1427,33,96.11,Month-to-month,No,1
+CUST-1428,41,55.43,Month-to-month,No internet service,1
+CUST-1429,8,114.91,Month-to-month,Yes,1
+CUST-1430,11,116.23,One year,Yes,0
+CUST-1431,51,82.09,Month-to-month,Yes,1
+CUST-1432,41,112.87,Month-to-month,No,1
+CUST-1433,17,96.09,Month-to-month,No,1
+CUST-1434,46,74.69,Month-to-month,No,1
+CUST-1435,32,38.03,One year,No,1
+CUST-1436,54,65.86,Month-to-month,Yes,0
+CUST-1437,20,76.09,Two year,No,0
+CUST-1438,33,106.4,Month-to-month,Yes,0
+CUST-1439,40,68.13,Month-to-month,No internet service,0
+CUST-1440,32,109.77,One year,No internet service,0
+CUST-1441,2,87.43,Month-to-month,No internet service,1
+CUST-1442,33,33.7,One year,No internet service,0
+CUST-1443,30,119.5,One year,Yes,0
+CUST-1444,33,72.72,Month-to-month,Yes,1
+CUST-1445,26,59.19,Month-to-month,No,1
+CUST-1446,22,85.91,Month-to-month,No internet service,0
+CUST-1447,66,30.89,Month-to-month,Yes,0
+CUST-1448,38,83.65,Month-to-month,Yes,0
+CUST-1449,46,69.82,Month-to-month,No internet service,0
+CUST-1450,15,60.67,Month-to-month,Yes,1
+CUST-1451,44,115.3,One year,No,0
+CUST-1452,49,72.25,One year,No,0
+CUST-1453,61,41.91,One year,Yes,0
+CUST-1454,67,65.9,Month-to-month,Yes,0
+CUST-1455,6,111.94,Month-to-month,No,1
+CUST-1456,9,37.61,Two year,No,0
+CUST-1457,6,41.4,One year,No internet service,0
+CUST-1458,32,21.3,Two year,No,0
+CUST-1459,41,21.42,Month-to-month,Yes,0
+CUST-1460,8,102.94,One year,No,0
+CUST-1461,50,93.21,One year,No,0
+CUST-1462,62,55.5,Month-to-month,Yes,0
+CUST-1463,62,89.83,Month-to-month,No,1
+CUST-1464,7,59.52,One year,Yes,0
+CUST-1465,4,115.29,Month-to-month,Yes,1
+CUST-1466,6,116.71,Month-to-month,Yes,1
+CUST-1467,58,59.28,One year,No,0
+CUST-1468,22,105.42,Two year,No,0
+CUST-1469,26,97.31,Month-to-month,No,1
+CUST-1470,3,51.0,Month-to-month,No,1
+CUST-1471,41,43.2,Month-to-month,No internet service,1
+CUST-1472,60,65.82,One year,Yes,0
+CUST-1473,14,98.13,Month-to-month,Yes,1
+CUST-1474,12,116.02,Two year,Yes,1
+CUST-1475,12,96.36,Month-to-month,Yes,1
+CUST-1476,13,105.52,Month-to-month,No,1
+CUST-1477,25,80.31,One year,No,0
+CUST-1478,45,103.54,Two year,No,1
+CUST-1479,19,98.44,Month-to-month,Yes,1
+CUST-1480,55,57.7,Month-to-month,No,0
+CUST-1481,45,75.2,Two year,No,0
+CUST-1482,8,100.48,Month-to-month,Yes,1
+CUST-1483,53,24.61,Two year,No,0
+CUST-1484,55,100.81,Month-to-month,No internet service,1
+CUST-1485,32,37.79,One year,No,0
+CUST-1486,51,71.47,One year,No,0
+CUST-1487,44,100.83,Month-to-month,No,1
+CUST-1488,70,45.38,Two year,Yes,0
+CUST-1489,18,44.58,Month-to-month,No,1
+CUST-1490,22,60.28,Month-to-month,Yes,0
+CUST-1491,37,109.46,One year,Yes,0
+CUST-1492,56,20.04,Month-to-month,No,1
+CUST-1493,59,110.14,One year,No internet service,1
+CUST-1494,3,35.38,Month-to-month,No,1
+CUST-1495,28,119.01,Month-to-month,No,0
+CUST-1496,35,115.48,Month-to-month,No internet service,0
+CUST-1497,61,69.47,Month-to-month,No internet service,0
+CUST-1498,54,71.27,Month-to-month,No,1
+CUST-1499,63,68.15,One year,Yes,0

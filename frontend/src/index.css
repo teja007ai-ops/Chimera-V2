@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+   Dashboard Responsive Grid System
+   ============================================================================= */
+
+/* The Master Container */
+.dashboard-grid {
+    display: grid;
+    /* 2 equal columns by default, with a 24px gutter */
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* The Cards */
+.dashboard-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Forces cards in the same row to be equal height */
+}
+
+/* AI Insight Box Alignment */
+.ai-insight-box {
+    background: #f0f7ff;
+    border-left: 4px solid #4A90E2;
+    padding: 16px;
+    border-radius: 4px;
+    margin-bottom: 24px; /* Creates breathing room before the chart */
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* The Responsive Breakpoint */
+@media (max-width: 960px) {
+    .dashboard-grid {
+        /* Force single column on laptops/tablets/phones */
+        grid-template-columns: 1fr;
+    }
+}

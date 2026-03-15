@@ -1,0 +1,30 @@
+
+<--- Last few GCs --->
+
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Committing semi space failed. Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF6663118E7 
+ 2: 00007FF66627212B 
+ 3: 00007FF666E7AE51 
+ 4: 00007FF666E67916 
+ 5: 00007FF666CC4060 
+ 6: 00007FF666C7BCBD 
+ 7: 00007FF666CCD2A3 
+ 8: 00007FF666CBD12D 
+ 9: 00007FF666CB8CE5 
+10: 00007FF66664273D 
+
+> frontend@0.0.0 dev
+> vite
+
+Port 5173 is in use, trying another one...
+
+  [32m[1mVITE[22m v7.3.1[39m  [2mready in [0m[1m3079[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5174[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
