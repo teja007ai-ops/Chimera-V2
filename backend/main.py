@@ -278,36 +278,6 @@ from automl_engine import train_tenant_model, load_tenant_model, explain_automl_
 from db_tools import get_champion_info, get_recycle_bin_count
 from schemas import ModelResponse
 
-# =============================================================================
-# NOTE: PredictionJob & ModelRegistry belong in models.py, NOT here.
-# Move this block to models.py and import it above.
-# -----------------------------------------------------------------------------
-# from sqlalchemy import Column, String, Integer, Float, DateTime   # FIX #2: Float must be imported here
-# from sqlalchemy.sql import func
-#
-# class PredictionJob(Base):
-#     __tablename__ = "prediction_jobs"
-#     task_id       = Column(String, primary_key=True, index=True)
-#     dataset_name  = Column(String, index=True)
-#     model_job_id  = Column(String)
-#     status        = Column(String)          # 'Processing' | 'Completed' | 'Failed'
-#     rows_scored   = Column(Integer,  nullable=True)
-#     error_message = Column(String,   nullable=True)
-#     created_at    = Column(DateTime(timezone=True), server_default=func.now())
-#
-# class ModelRegistry(Base):
-#     __tablename__ = "model_registry"
-#     model_id     = Column(String, primary_key=True)
-#     tenant_id    = Column(String, index=True)
-#     dataset_name = Column(String)
-#     version      = Column(Integer)
-#     f1           = Column(Float)            # FIX #2: Float imported above — no longer crashes on uncomment
-#     recall       = Column(Float)
-#     is_active    = Column(Integer, default=0)
-#     is_deleted   = Column(Integer, default=0)
-#     model_id     = Column(String)
-# =============================================================================
-
 
 # =============================================================================
 # PYDANTIC SCHEMAS  (defined once)
@@ -730,9 +700,9 @@ app = FastAPI(title="Chimera V2", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",
-        "https://your-app.vercel.app",  # TODO: Replace with actual Vercel domain
-        "https://your-custom-domain.com" # TODO: If applicable
+        "http://localhost:5173",                                    # Local dev
+        "https://chimera-v2.vercel.app",                           # Production
+        "https://chimera-v2-in5ya5w42-teja007ai-ops-projects.vercel.app",  # Preview
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -1832,7 +1802,11 @@ def _generate_pdf_sync(rendered_html: str) -> bytes:
     with sync_playwright() as p:
         browser = p.chromium.launch(
             headless=True,
-            executable_path="/usr/bin/chromium-browser"  # ARM system binary
+            args=[
+                '--no-sandbox',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage',   # Critical: prevents OOM kill on PDF render
+            ]
         )
         page = browser.new_page()
         page.set_content(rendered_html)
