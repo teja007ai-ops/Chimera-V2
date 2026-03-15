@@ -12,6 +12,14 @@ cd "$PROJECT_DIR" || { echo "❌ Failed to enter project directory"; exit 1; }
 echo "📥 Pulling latest changes from git..."
 git pull origin main
 
+# ARM Chromium fix — Playwright default binaries are x86_64 only
+echo "🔧 Setting up system Chromium for ARM..."
+sudo apt-get update
+sudo apt-get install -y chromium-browser
+
+# Force Playwright to skip downloading incompatible binaries
+export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+
 # 2. Setup/Activate Virtual Environment
 cd "$BACKEND_DIR" || exit
 if [ ! -d "venv" ]; then

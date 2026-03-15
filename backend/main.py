@@ -1830,7 +1830,10 @@ async def explain_customer_risk(request: ExplainRequest, auth=Depends(require_pe
 def _generate_pdf_sync(rendered_html: str) -> bytes:
     """Runs Playwright's sync API in a worker thread — bypasses uvicorn's event loop entirely."""
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(
+            headless=True,
+            executable_path="/usr/bin/chromium-browser"  # ARM system binary
+        )
         page = browser.new_page()
         page.set_content(rendered_html)
         pdf_bytes = page.pdf(format="A4", print_background=True)

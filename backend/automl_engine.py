@@ -138,11 +138,15 @@ def drop_pii_and_high_cardinality(X: pd.DataFrame, cardinality_threshold: float 
                 cols_to_drop.append(col)
                 continue
                 
-        # Pass 3: Integer Index/ID Detection
-        if col in numeric_cols:
-            ratio = X[col].nunique() / n_rows
-            if ratio > 0.95:
-                cols_to_drop.append(col)
+        # Pass 3: Integer Index/ID Detection — int only, not float
+        # We exclude float64 because high-precision floats (like 'MonthlyCharges') are often 
+        # highly unique but ARE valid features.
+        numeric_id_cols = set(X.select_dtypes(include=['int64', 'int32']).columns)
+        for col_id in numeric_id_cols:
+            if col == col_id:
+                ratio = X[col].nunique() / n_rows
+                if ratio > 0.95:
+                    cols_to_drop.append(col)
 
     if cols_to_drop:
         print(f"-> AUTOML: Dropped {len(cols_to_drop)} poisoned columns: {cols_to_drop}")
@@ -213,7 +217,6 @@ def train_tenant_model(df: pd.DataFrame, target_col: str, tenant_id: str, job_id
             # AGGRESSIVE FILTER: Drop anything > 75% correlated
             leakage_cols.extend(correlations[correlations > 0.75].index.tolist())
             
-    # Check categorical correlation (Catches "Churn Label", "Churn Reason")
     for col in X.select_dtypes(include=['object', 'category']).columns:
         # Convert text to numbers temporarily to check correlation
         codes, _ = pd.factorize(X[col])
@@ -222,9 +225,11 @@ def train_tenant_model(df: pd.DataFrame, target_col: str, tenant_id: str, job_id
             # AGGRESSIVE FILTER: Drop anything > 75% correlated
             if corr > 0.75:
                 leakage_cols.append(col)
-                
-        # Add errors='ignore' so it doesn't crash if columns were already dropped
+
+    # --- 3. DROP LEAKAGE COLUMNS (Fixed: Moved outside loop) ---
+    if leakage_cols:
         X = X.drop(columns=list(set(leakage_cols)), errors='ignore')
+        print(f"-> AUTOML: Dropped {len(leakage_cols)} leakage columns: {leakage_cols}")
 
     # 4. RUTHLESS PII & High-Cardinality Drop
     X = drop_pii_and_high_cardinality(X)
@@ -388,16 +393,14 @@ def load_tenant_model(job_id):
     return joblib.load(path)
 
 
-
 def train_champion_model(df: pd.DataFrame, target_col: str, job_id: str):
     """
     Trains a robust Random Forest model with embedded preprocessing.
+    Includes full feature engineering and schema persistence for production parity.
     """
-    # 1. Separate Features (X) and Target (y)
-    # LEAKAGE FILTER: Identify and drop columns that are clearly part of the target answer key
-    leakage_keywords = ['churn_score', 'churn_label', 'churn_value', 'churn_reason', 'churn_score']
+    # 1. Handle Leakage
+    leakage_keywords = ['churn_score', 'churn_label', 'churn_value', 'churn_reason']
     cols_to_drop = [target_col]
-    
     for col in df.columns:
         norm_col = str(col).lower().replace(" ", "_")
         if any(leak in norm_col for leak in leakage_keywords) and col != target_col:
@@ -407,48 +410,77 @@ def train_champion_model(df: pd.DataFrame, target_col: str, job_id: str):
     X = df.drop(columns=cols_to_drop)
     y = df[target_col]
 
+    # --- 2. PREPROCESSING & ENGINEERING ---
+    # Auto-engineer datetime columns
+    X = auto_engineer_features(X)
+
+    # Drop sparse columns (>80% missing)
+    missing_ratios = X.isnull().mean()
+    sparse_cols = missing_ratios[missing_ratios > 0.8].index.tolist()
+    if sparse_cols:
+        print(f"[AUTOML] Dropping {len(sparse_cols)} sparse columns: {sparse_cols}")
+        X = X.drop(columns=sparse_cols)
+
     # RUTHLESS PII & High-Cardinality Drop
     X = drop_pii_and_high_cardinality(X)
 
-    # 2. Automatically identify numeric and categorical columns
+    # Identify features for persistent schema mapping
     numeric_features = X.select_dtypes(include=['int64', 'float64']).columns.tolist()
     categorical_features = X.select_dtypes(include=['object', 'category', 'string']).columns.tolist()
 
-    # 3. Define the Numeric Transformer
-    # Fills missing numbers with the median, then standardizes the scale
+    # --- 3. PIPELINE DEFINITION ---
     numeric_transformer = Pipeline(steps=[
         ('imputer', SimpleImputer(strategy='median')),
         ('scaler', StandardScaler())
     ])
 
-    # 4. Define the Categorical Transformer
-    # Fills missing text with 'missing', then one-hot encodes.
-    # CRITICAL: handle_unknown='ignore' prevents crashes on new data!
     categorical_transformer = Pipeline(steps=[
         ('imputer', SimpleImputer(strategy='constant', fill_value='missing')),
         ('onehot', OneHotEncoder(handle_unknown='ignore', sparse_output=False)) 
     ])
 
-    # 5. Combine into a ColumnTransformer
     preprocessor = ColumnTransformer(
         transformers=[
             ('num', numeric_transformer, numeric_features),
             ('cat', categorical_transformer, categorical_features)
         ],
-        remainder='drop' # Drops any columns not explicitly handled (extra leakage prevention)
+        remainder='drop'
     )
 
-    # 6. Build the final Unified Pipeline
     full_pipeline = Pipeline(steps=[
         ('preprocessor', preprocessor),
-        ('classifier', RandomForestClassifier(n_estimators=100, random_state=42))
+        ('classifier', RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=None))
     ])
 
-    # 7. Fit the entire pipeline
+    # --- 4. OPTIMAL THRESHOLD CALCULATION (Task 2 Fix) ---
+    # We refit on a split to find the threshold, then refit on ALL for max performance
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import precision_recall_curve
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+    full_pipeline.fit(X_train, y_train)
+    y_probs = full_pipeline.predict_proba(X_test)[:, 1]
+    
+    precisions, recalls, thresholds = precision_recall_curve(y_test, y_probs)
+    fscore = (2 * precisions * recalls) / (precisions + recalls + 1e-10)
+    optimal_idx = np.argmax(fscore)
+    optimal_threshold = float(thresholds[optimal_idx] if optimal_idx < len(thresholds) else 0.5)
+
+    # Final fit on whole dataset
     full_pipeline.fit(X, y)
 
-    # 8. Save the unified pipeline to disk
-    joblib.dump(full_pipeline, f"model_job_{job_id}.pkl")
+    # --- 5. PERSISTENCE ---
+    model_path = os.path.join(MODEL_DIR, f"model_{job_id}.pkl")
+    schema_path = os.path.join(MODEL_DIR, f"schema_{job_id}.json")
+
+    joblib.dump(full_pipeline, model_path)
     
-    # (Calculate metrics and save to SQLite here...)
+    with open(schema_path, "w") as f:
+        json.dump({
+            "numeric": numeric_features,
+            "cat": categorical_features,
+            "target": target_col,
+            "optimal_threshold": optimal_threshold
+        }, f)
+
+    print(f"[AUTOML] Champion model + schema saved for job {job_id}")
     return full_pipeline
