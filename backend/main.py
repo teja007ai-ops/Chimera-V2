@@ -2106,7 +2106,7 @@ async def stream_job_progress(job_id: str, request: Request):
     async def event_generator():
         # Use a fresh client to ensure we are on the current event loop
         local_redis = aioredis.from_url(
-            "rediss://default:gQAAAAAAAQobAAIncDEwYjYzM2Q5NmE2ZGU0YTUyYWI5ODU1NDQ4ZTcwNWRjOXAxNjgxMjM@relative-tiger-68123.upstash.io:6379", 
+            UPSTASH_REDIS_URL, 
             decode_responses=True
         )
         pubsub = local_redis.pubsub()
