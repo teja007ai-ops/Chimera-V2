@@ -807,8 +807,8 @@ async def login(
         key="refresh_token",
         value=raw_refresh,
         httponly=True,
-        secure=IS_PRODUCTION,   # True in production (HTTPS), False in dev
-        samesite="lax",
+        secure=True,          # MUST be True for cross-site cookies
+        samesite="none",      # MUST be "none" to allow Vercel -> Hugging Face delivery
         max_age=REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60
     )
 
@@ -854,6 +854,30 @@ async def refresh_token(request: Request, response: Response):
         },
         JWT_SECRET,
         algorithm=JWT_ALGORITHM
+    )
+
+    # 4. Implement Token Rotation for security
+    new_raw_refresh = secrets.token_urlsafe(32)
+    new_refresh_hash = hashlib.sha256(new_raw_refresh.encode()).hexdigest()
+    new_refresh_expire = datetime.utcnow() + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS)
+
+    with sqlite3.connect("chimera_v2.db", timeout=15) as conn:
+        # Delete old session and insert new one
+        conn.execute("DELETE FROM sessions WHERE refresh_token_hash = ?", (refresh_hash,))
+        conn.execute("""
+            INSERT INTO sessions 
+            (session_id, user_id, refresh_token_hash, ip_address, expires_at)
+            VALUES (?, ?, ?, ?, ?)
+        """, (str(uuid.uuid4()), session["user_id"], new_refresh_hash, request.client.host, new_refresh_expire))
+
+    # 5. Set new refresh token in httpOnly cookie with cross-domain support
+    response.set_cookie(
+        key="refresh_token",
+        value=new_raw_refresh,
+        httponly=True,
+        secure=True,
+        samesite="none",
+        max_age=REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60
     )
 
     return {
