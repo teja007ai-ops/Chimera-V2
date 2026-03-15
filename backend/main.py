@@ -1398,31 +1398,6 @@ def predict_custom(
     result = explain_automl_prediction(pipeline, df)
     return {**result, "engine": "AutoML"}
 
-@app.post("/api/explain")
-async def explain_customer_risk(request: Request):
-    """
-    HTTP bridge for the SHAP Explainer Engine.
-    Takes a single customer JSON row from the frontend and returns the driving factors.
-    """
-    try:
-        payload = await request.json()
-        
-        # 1. Convert the JSON payload back into a Pandas DataFrame (single row)
-        customer_df = pd.DataFrame([payload])
-        
-        # 2. Extract job_id from payload or fallback to the champion model
-        # Update this to match however your frontend tracks the active model
-        job_id = payload.get("tenant_id") or payload.get("job_id", "job_a88189") 
-        
-        # 3. Load the pipeline and run the mathematical extractor
-        pipeline = load_tenant_model(job_id)
-        explanation = explain_automl_prediction(pipeline, customer_df)
-        
-        return explanation
-
-    except Exception as e:
-        print(f"[API ERROR] /api/explain failed: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
 
 
 def process_churn_explanation(pipeline, incoming_payload):
@@ -1784,44 +1759,18 @@ async def execute_openrouter_fallback(payload: dict) -> str:
 
 @app.post("/api/explain")
 async def explain_customer_risk(request: ExplainRequest, auth=Depends(require_permission("explain.view"))):
-    tenant_id  = request.tenant_id
-    row_data   = request.row_data
+    """
+    LLM Context Bridge. 
+    Takes pre-calculated SHAP drivers from the frontend and generates an executive summary.
+    Does NOT require loading the heavy ML model.
+    """
+    tenant_id = request.tenant_id
 
-    # --- Nuclear Sanitation (fixes isnan TypeError) ---
-    champion = get_champion_info(tenant_id)
-    job_id = champion.get("job_id")
-    if not job_id:
-        raise HTTPException(status_code=404, detail="No trained model found for this tenant.")
+    # 1. Generate Cache Key directly from the payload (No ML model needed)
+    # Using the existing generate_cache_key helper
+    cache_key = generate_cache_key(tenant_id, "active_model", request)
 
-    # Load pipeline object
-    pipeline = load_tenant_model(job_id)
-
-    # Load schema from disk directly
-    schema_path = os.path.join(MODEL_DIR, f"schema_{job_id}.json")
-    if not os.path.exists(schema_path):
-        raise HTTPException(status_code=404, detail="Model schema missing.")
-        
-    with open(schema_path) as f:
-        schema = json.load(f)
-
-    num_cols = schema.get("numeric", [])
-    cat_cols = schema.get("cat", [])
-
-    df = pd.DataFrame([row_data])
-    for col in num_cols:
-        if col in df.columns:
-            df[col] = pd.to_numeric(df[col], errors="coerce").astype(float)
-    for col in cat_cols:
-        if col in df.columns:
-            df[col] = df[col].astype(str)
-
-    customer_data = df.to_dict(orient="records")[0]
-
-    # --- Cache Lookup ---
-    champion = get_champion_info(tenant_id)
-    job_id   = champion.get("job_id", "UNKNOWN_JOB")
-    cache_key = generate_cache_key(tenant_id, job_id, request)
-
+    # 2. Check Cache
     with sqlite3.connect("chimera_cache.db", timeout=15) as conn:
         cursor = conn.cursor()
         cursor.execute(
@@ -1830,12 +1779,11 @@ async def explain_customer_risk(request: ExplainRequest, auth=Depends(require_pe
         )
         cached = cursor.fetchone()
         if cached:
-            print(f"[CACHE HIT] Tenant:{tenant_id} Model:{job_id}")
+            print(f"[CACHE HIT] LLM Explanation served from SQLite.")
             return {"explanation": cached[0], "source": "sqlite_cache"}
 
-    # --- Network Strike ---
+    # 3. Network Strike to Groq
     payload = build_sidebar_explanation_payload(request)
-
     try:
         print(f"[API ROUTE] Groq 70B → Tenant:{tenant_id}")
         explanation = await execute_groq_sidebar_call(payload)
@@ -1852,13 +1800,13 @@ async def explain_customer_risk(request: ExplainRequest, auth=Depends(require_pe
                 detail="All AI providers exhausted."
             )
 
-    # --- Write to Cache ---
+    # 4. Save to Cache & Return
     with sqlite3.connect("chimera_cache.db", timeout=15) as conn:
         conn.execute(
             """INSERT OR REPLACE INTO shap_cache 
                (cache_key, tenant_id, job_id, explanation) 
                VALUES (?, ?, ?, ?)""",
-            (cache_key, tenant_id, job_id, explanation)
+            (cache_key, tenant_id, "active_model", explanation)
         )
 
     return {"explanation": explanation, "source": source}
