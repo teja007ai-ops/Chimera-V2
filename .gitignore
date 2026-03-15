@@ -28,3 +28,21 @@ dist-ssr/
 # OS
 .DS_Store
 Thumbs.db
+
+.env
+
+*.env
+
+.env.local
+
+.env.production
+
+*.db
+
+tenant_models/
+
+temp_uploads/
+
+completed_reports/
+
+reports/
