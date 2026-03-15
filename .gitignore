@@ -1,0 +1,30 @@
+# Environment Variables
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env/
+
+# Data & Models (Chimera V2 specific)
+backend/*.db
+backend/*.db-journal
+backend/*.pkl
+backend/tenant_models/
+backend/completed_reports/
+backend/temp_uploads/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
