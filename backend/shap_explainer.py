@@ -13,6 +13,10 @@ class ChimeraExplainer:
         print("Booting up Chimera V2 SHAP Explainer Engine...")
 
         # 1. Load the trained pipeline
+        import os
+        if not os.path.exists(model_path):
+            raise FileNotFoundError(f"Model file not found: {model_path}")
+            
         self.pipeline = joblib.load(model_path)
         self.preprocessor = self.pipeline.named_steps['preprocessor']
         self.classifier = self.pipeline.named_steps['classifier']

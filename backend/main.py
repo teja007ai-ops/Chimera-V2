@@ -683,10 +683,14 @@ async def lifespan(app: FastAPI):
     init_cache_db()
     init_auth_db()
     bootstrap_super_admin()
-    explainer = ChimeraExplainer()
-    ml_artifacts["pipeline"] = explainer.pipeline
-    ml_artifacts["explainer"] = explainer
-    print("Chimera V2 Backend Ready.")
+    try:
+        explainer = ChimeraExplainer()
+        ml_artifacts["pipeline"] = explainer.pipeline
+        ml_artifacts["explainer"] = explainer
+        print("Chimera V2 Backend Ready.")
+    except Exception as e:
+        print(f"[STARTUP WARNING] ChimeraExplainer could not load default model: {e}")
+        print("System is running in training-only mode.")
     # Initialize async Redis bound to the correct loop with robust SSL settings for Upstash
     global async_redis, check_rate_limit_async
     async_redis = aioredis.from_url(
@@ -2425,10 +2429,14 @@ async def background_pipeline_wrapper(file_path: str, job_id: str, dataset_name:
                     pipeline = ce.pipeline
                     explainer_to_pass = ce.explainer
                 else:
-                    from shap_explainer import ChimeraExplainer
-                    ce = ChimeraExplainer()
-                    pipeline = ce.pipeline
-                    explainer_to_pass = ce.explainer
+                    try:
+                        from shap_explainer import ChimeraExplainer
+                        ce = ChimeraExplainer()
+                        pipeline = ce.pipeline
+                        explainer_to_pass = ce.explainer
+                    except Exception as e:
+                        print(f"[DAEMON] Critical: Could not load default model or champion: {e}")
+                        raise HTTPException(status_code=500, detail="Inference engine unavailable. No models found.")
 
             # 3. Hand off to the Inference Daemon (Direct await)
             print(f"[DAEMON THREAD] Entering Inference Loop (Threshold: {threshold})...", flush=True)
