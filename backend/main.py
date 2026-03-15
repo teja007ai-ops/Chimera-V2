@@ -693,15 +693,16 @@ async def lifespan(app: FastAPI):
         print("System is running in training-only mode.")
     # Initialize async Redis bound to the correct loop with robust SSL settings for Upstash
     global async_redis, check_rate_limit_async
-    async_redis = aioredis.from_url(
-        UPSTASH_REDIS_URL, 
-        decode_responses=True,
-        socket_timeout=5.0,
-        socket_connect_timeout=5.0,
-        socket_keepalive=True,
-        retry_on_timeout=True
-    )
-    check_rate_limit_async = async_redis.register_script(TOKEN_BUCKET_SCRIPT)
+    if UPSTASH_REDIS_URL:
+        async_redis = aioredis.from_url(
+            UPSTASH_REDIS_URL, 
+            decode_responses=True,
+            socket_timeout=5.0,
+            socket_connect_timeout=5.0,
+            socket_keepalive=True,
+            retry_on_timeout=True
+        )
+        check_rate_limit_async = async_redis.register_script(TOKEN_BUCKET_SCRIPT)
 
     yield
     
@@ -1373,6 +1374,32 @@ def predict_custom(
     result = explain_automl_prediction(pipeline, df)
     return {**result, "engine": "AutoML"}
 
+@app.post("/api/explain")
+async def explain_customer_risk(request: Request):
+    """
+    HTTP bridge for the SHAP Explainer Engine.
+    Takes a single customer JSON row from the frontend and returns the driving factors.
+    """
+    try:
+        payload = await request.json()
+        
+        # 1. Convert the JSON payload back into a Pandas DataFrame (single row)
+        customer_df = pd.DataFrame([payload])
+        
+        # 2. Extract job_id from payload or fallback to the champion model
+        # Update this to match however your frontend tracks the active model
+        job_id = payload.get("tenant_id") or payload.get("job_id", "job_a88189") 
+        
+        # 3. Load the pipeline and run the mathematical extractor
+        pipeline = load_tenant_model(job_id)
+        explanation = explain_automl_prediction(pipeline, customer_df)
+        
+        return explanation
+
+    except Exception as e:
+        print(f"[API ERROR] /api/explain failed: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 
 def process_churn_explanation(pipeline, incoming_payload):
     """
@@ -1862,27 +1889,17 @@ async def export_pdf(
 
 
 def generate_pdf_export_data(customers: list) -> list:
-    """
-    0 Latency. 0 API Calls. 0 Cost.
-    Instantly maps SHAP drivers to business rules for bulk reporting.
-    """
     export_payload = []
-    
     for customer in customers:
-        # Safely extract the primary risk driver from the existing scored data
-        # The daemon saves this as 'Top_Drivers' or 'top_risk_drivers'
         drivers = customer.get("Top_Drivers") or customer.get("top_risk_drivers") or []
         
-        # Normalize the primary driver for the Rule Engine
-        primary_driver = "DEFAULT"
-        if drivers:
-            # Map the clean UI label back to a rule-friendly key (lowercase_underscore)
-            primary_driver = str(drivers[0].get("feature", "")).lower().replace(" ", "_").replace("-", "_")
+        # The daemon already computed the strategy. Extract it directly.
+        strategy_text = (
+            customer.get("retention_strategy") or 
+            customer.get("Churn_Explanation") or 
+            "Strategic account review recommended."
+        )
         
-        # Map to the deterministic business rule
-        strategy_text = RETENTION_STRATEGIES.get(primary_driver, RETENTION_STRATEGIES["DEFAULT"])
-        
-        # Format the factors for the PDF template (Ensure it matches report_template expectations)
         factors = []
         for d in drivers[:5]:
             factors.append({
@@ -1899,7 +1916,6 @@ def generate_pdf_export_data(customers: list) -> list:
             "executive_summary": strategy_text,
             "factors": factors
         })
-        
     return export_payload
 
 
@@ -2720,9 +2736,10 @@ async def execute_groq_network_call_async(payload, async_client):
     now = int(time.time())
     
     # Optional: A Redis-level pre-flight check to save API tokens
-    allowed = await check_rate_limit_async(keys=['groq_limit_bucket'], args=[30, 0.5, now, 1])
-    if allowed == 0:
-        raise GroqRateLimitError("Local/Redis rate limit triggered. Backing off...")
+    if check_rate_limit_async:
+        allowed = await check_rate_limit_async(keys=['groq_limit_bucket'], args=[30, 0.5, now, 1])
+        if allowed == 0:
+            raise GroqRateLimitError("Local/Redis rate limit triggered. Backing off...")
         
     response = await async_client.post(
         "https://api.groq.com/openai/v1/chat/completions", 
