@@ -112,38 +112,97 @@ import aiofiles
 
 # --- RETENTION STRATEGY MATRIX (Hybrid Intelligence) ---
 # Deterministic rules for mass batching. Fast, free, and 100% stable.
-RETENTION_STRATEGIES = {
-    "usage_drop": "Trigger automated re-engagement sequence highlighting unused core features.",
-    "billing_issue": "Flag for CS outreach to offer payment plan or downgrade options.",
-    "competitor_offer": "Authorize support rep to offer a 3-month price match.",
-    "low_engagement": "Send targeted email with personalized account audit and quick wins.",
-    "high_cancellations": "Require exit interview with account executive before processing.",
-    "DEFAULT": "Schedule proactive check-in call to assess account health."
+# --- DOMAIN-AWARE STRATEGY ENGINE (Task 2 Overhaul) ---
+# Deterministic rules mapped by industry. 0 Latency. 0 Cost. 
+DOMAIN_STRATEGY_TEMPLATES = {
+    "SAAS": {
+        "usage_drop": "Assign Customer Success Manager to review low feature adoption and schedule a platform walkthrough.",
+        "billing_issue": "Automated payment failed. Trigger Grace Period sequence and offer alternative payment methods.",
+        "competitor_offer": "Customer reached out about pricing. Executive account review for custom renewal discount.",
+        "low_engagement": "Send automated 'Quick Wins' email highlighting unused high-value features for their tier.",
+        "high_cancellations": "Require exit interview with Product Lead to identify feature gaps before churn.",
+        "DEFAULT": "Schedule quarterly business review (QBR) to align platform value with company goals."
+    },
+    "ECOMMERCE": {
+        "usage_drop": "Trigger 'We Miss You' discount code (15% off) and personalized product recommendations.",
+        "billing_issue": "Payment failed at checkout. Send cart abandonment reminder with 24-hour free shipping.",
+        "competitor_offer": "Flag for price-match alert. Send dynamic competitive analysis for their frequent categories.",
+        "low_engagement": "Incentivize review of previous purchase to increase site interaction and brand stickiness.",
+        "high_cancellations": "Review return/refund policy impact on this customer. Offer extended warranty for next purchase.",
+        "DEFAULT": "Target with loyalty program invitation to transition from transactional to repeat customer."
+    },
+    "TELECOM": {
+        "usage_drop": "Detect drop in data usage. Proactively offer data roll-over or a lower-cost plan better suited for them.",
+        "billing_issue": "Auto-pay failure. Notify via SMS and offer one-time 48-hour extension.",
+        "competitor_offer": "Match competitor bundle price with a 12-month loyalty contract extension.",
+        "low_engagement": "Promote value-added services (OTT subscriptions, etc.) that increase device engagement.",
+        "high_cancellations": "Escalate to Retention Department immediately for special 'Hidden Plan' offers.",
+        "DEFAULT": "Incentivize upgrade to 5G hardware or family plan to deepen household penetration."
+    },
+    "BANKING": {
+        "usage_drop": "Promotive digital wallet integration (Apple/Google Pay) to increase daily transaction frequency.",
+        "billing_issue": "Detect frequent overdraft or low balance. Offer personalized 'Smart Savings' guide.",
+        "competitor_offer": "Highlight high-yield interest rate matching or premium card fee waivers.",
+        "low_engagement": "Cross-sell wealth management or mortgage services based on long-term deposit patterns.",
+        "high_cancellations": "Branch manager outreach to discuss private banking benefits and fee reductions.",
+        "DEFAULT": "Invite to annual financial wellness review with a dedicated advisor."
+    },
+    "GENERIC": {
+        "usage_drop": "Trigger automated re-engagement sequence highlighting unused core features.",
+        "billing_issue": "Flag for CS outreach to offer payment plan or downgrade options.",
+        "competitor_offer": "Authorize support rep to offer a 3-month loyalty discount.",
+        "low_engagement": "Send targeted email with personalized account audit and quick wins.",
+        "high_cancellations": "Require exit interview with account executive before processing.",
+        "DEFAULT": "Schedule proactive check-in call to assess account health."
+    }
 }
 
-# --- REDIS CONFIGURATION ---
-UPSTASH_REDIS_URL = os.getenv("UPSTASH_REDIS_URL")
-if not UPSTASH_REDIS_URL:
-    raise RuntimeError("UPSTASH_REDIS_URL not set in environment.")
+def detect_industry(columns: list) -> str:
+    """Heuristic logic to detect domain from column names."""
+    cols = [c.lower() for c in columns]
+    
+    if any(k in cols for k in ["feature_usage", "logins", "seats", "mrr", "arr", "monthly_recurring"]):
+        return "SAAS"
+    if any(k in cols for k in ["order_id", "product", "purchase_frequency", "cart", "category", "unit_price"]):
+        return "ECOMMERCE"
+    if any(k in cols for k in ["data_usage", "contract_type", "support_calls", "plan", "roaming"]):
+        return "TELECOM"
+    if any(k in cols for k in ["transactions", "balance", "overdrafts", "products_held", "checking"]):
+        return "BANKING"
+        
+    return "GENERIC"
 
-# The Sync Redis Client (Globally safe for threads)
-redis_client = redis.from_url(UPSTASH_REDIS_URL, decode_responses=True)
-
-def apply_retention_rules(high_risk_customers: list) -> list:
+def apply_retention_rules(high_risk_customers: list, columns: list) -> list:
     """
+    Applies Domain-Aware Rules. 
     0 Latency. $0 Cost. 0% Hallucination.
     """
+    industry = detect_industry(columns)
+    templates = DOMAIN_STRATEGY_TEMPLATES[industry]
+    
     strategies = []
     for customer in high_risk_customers:
         # Normalize the top feature from SHAP output
         drivers = customer.get('top_risk_drivers', []) 
+        
+        # Determine the Key Problem
+        top_factor_label = "DEFAULT"
         if drivers:
-            raw_feature = drivers[0].get('feature', '').lower().replace(' ', '_')
-            top_factor = raw_feature
-        else:
-            top_factor = "DEFAULT"
+            raw_feature = drivers[0].get('feature', '').lower()
             
-        strategy_text = RETENTION_STRATEGIES.get(top_factor, RETENTION_STRATEGIES["DEFAULT"])
+            # Smart Keyword Mapping to Strategy Keys
+            if any(k in raw_feature for k in ["usage", "login", "activity", "frequency"]):
+                top_factor_label = "usage_drop"
+            elif any(k in raw_feature for k in ["billing", "price", "mrr", "amount", "cost", "salary"]):
+                top_factor_label = "billing_issue"
+            elif any(k in raw_feature for k in ["competitor", "offer", "discount"]):
+                top_factor_label = "competitor_offer"
+            elif any(k in raw_feature for k in ["tenure", "days_ago", "signup"]):
+                top_factor_label = "low_engagement"
+            elif any(k in raw_feature for k in ["cancel", "churn", "incident"]):
+                top_factor_label = "high_cancellations"
+        
+        strategy_text = templates.get(top_factor_label, templates["DEFAULT"])
         
         strategies.append({
             "id": customer.get("customer_id", "UNKNOWN"),
@@ -2725,7 +2784,7 @@ async def process_batch_async(chunk, async_client, semaphore):
             "risk_drivers": json.dumps(c.get('top_risk_drivers', []), cls=NumpyEncoder)
         } for c in chunk]
 
-async def fan_out_to_groq(scored_rows, optimal_threshold=0.5):
+async def fan_out_to_groq(scored_rows, columns, optimal_threshold=0.5):
     """
     ORCHESTRATOR: Routes between low-risk auto-completion and rule-based strategy mapping.
     """
@@ -2746,7 +2805,7 @@ async def fan_out_to_groq(scored_rows, optimal_threshold=0.5):
 
     if high_risk_rows:
         # Fire the high-speed rules engine locally
-        batch_strategies = apply_retention_rules(high_risk_rows)
+        batch_strategies = apply_retention_rules(high_risk_rows, columns)
         completed_results.extend(batch_strategies)
         
     return completed_results
@@ -2835,7 +2894,9 @@ async def chimera_inference_daemon(job_id: str, pipeline, explainer, optimal_thr
             )
             
             # 3. Async Network: Blast the Redis token bucket (already natively async)
-            completed_results = await fan_out_to_groq(scored_rows, optimal_threshold)
+            # Use the stored pipeline features to detect the industry
+            features = getattr(pipeline, 'numeric_features', []) + getattr(pipeline, 'categorical_features', [])
+            completed_results = await fan_out_to_groq(scored_rows, features, optimal_threshold)
             
             # 4. Threaded Commit: Lock the database, bulk write, and broadcast to React
             await asyncio.to_thread(commit_batch_and_broadcast, job_id, completed_results)
