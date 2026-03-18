@@ -3028,11 +3028,11 @@ async def bot_chat(
     cur = conn.cursor()
 
     cur.execute("""
-        SELECT dataset_name, COUNT(*) FROM training_jobs
-        WHERE tenant_id=? AND status='Success' AND is_deleted=0
-        GROUP BY dataset_name
+        SELECT dataset_name, status, COUNT(*) FROM training_jobs
+        WHERE tenant_id=? AND is_deleted=0
+        GROUP BY dataset_name, status
     """, (query.tenant_id,))
-    active_str = "\n".join(f"- {r[0]}: {r[1]} active jobs" for r in cur.fetchall()) \
+    active_str = "\n".join(f"- {r[0]} ({r[1]}): {r[2]} jobs" for r in cur.fetchall()) \
                  or "- No active datasets."
 
     cur.execute("""
