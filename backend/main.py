@@ -715,9 +715,9 @@ app = FastAPI(title="Chimera V2", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",                                    # Local dev
-        "https://chimera-v2.vercel.app",                           # Production
-        "https://chimera-v2-in5ya5w42-teja007ai-ops-projects.vercel.app",  # Preview
+        "http://localhost:5173",
+        "https://app.superchimera.online",
+        "https://chimera-v2.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -807,8 +807,8 @@ async def login(
         key="refresh_token",
         value=raw_refresh,
         httponly=True,
-        secure=True,          # MUST be True for cross-site cookies
-        samesite="none",      # MUST be "none" to allow Vercel -> Hugging Face delivery
+        secure=True,
+        samesite="none",
         max_age=REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60
     )
 
@@ -862,8 +862,13 @@ async def refresh_token(request: Request, response: Response):
     new_refresh_expire = datetime.utcnow() + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS)
 
     with sqlite3.connect("chimera_v2.db", timeout=15) as conn:
-        # Delete old session and insert new one
-        conn.execute("DELETE FROM sessions WHERE refresh_token_hash = ?", (refresh_hash,))
+        # Expire old session after 10-second grace period instead of 
+        # immediate delete — prevents double F5 race condition
+        conn.execute("""
+            UPDATE sessions 
+            SET expires_at = datetime('now', '+10 seconds')
+            WHERE refresh_token_hash = ?
+        """, (refresh_hash,))
         conn.execute("""
             INSERT INTO sessions 
             (session_id, user_id, refresh_token_hash, ip_address, expires_at)
