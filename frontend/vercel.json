@@ -1,8 +1,12 @@
 {
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/api/:match*", "destination": "https://teja0o7-chimera-v2-api.hf.space/api/:match*" },
+    { "source": "/auth/:match*", "destination": "https://teja0o7-chimera-v2-api.hf.space/auth/:match*" },
+    { "source": "/bot/:match*", "destination": "https://teja0o7-chimera-v2-api.hf.space/bot/:match*" },
+    { "source": "/export/:match*", "destination": "https://teja0o7-chimera-v2-api.hf.space/export/:match*" },
+    { "source": "/predict/:match*", "destination": "https://teja0o7-chimera-v2-api.hf.space/predict/:match*" },
+    { "source": "/upload/:match*", "destination": "https://teja0o7-chimera-v2-api.hf.space/upload/:match*" },
+    { "source": "/system/:match*", "destination": "https://teja0o7-chimera-v2-api.hf.space/system/:match*" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
